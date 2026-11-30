@@ -1082,3 +1082,40 @@ h1 {
 .case__photo--flat {
   filter: none;
 }
+
+/* The 3D key of CMD Z, built like in a 3D program (js/key-build.js): lines, gray surfaces, black material, white letters, shadow */
+.case__build-key .kb-edge {
+  fill: none;
+  stroke: #26304f;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.case__build-key .kb-dot {
+  fill: #fff;
+  stroke: #26304f;
+  stroke-width: 2.5;
+}
+
+.case__build-key .kb-clay-side {
+  fill: #8f95a1;
+}
+
+.case__build-key .kb-clay-top {
+  fill: #d7dae0;
+}
+
+.case__build-key .kb-letter-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+/* Without the script only the finished key is there */
+.case__build-key:not(.is-animated) .kb-clay,
+.case__build-key:not(.is-animated) .kb-wire,
+.case__build-key:not(.is-animated) .kb-letters-lines {
+  display: none;
+}
