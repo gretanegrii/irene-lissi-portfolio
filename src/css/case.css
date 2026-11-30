@@ -7,48 +7,60 @@
    straight line to the laptop design; from 1024px it is the design of the 1680px screen, in vw (with the same
    maximum sizes in px as before). */
 :root {
-  --c-lead: 7.2vw;
-  --c-head: 10vw;
-  --c-text: 4.6vw;
-  --c-small: 3.4vw;
-  --c-s26: 6vw;
-  --c-s347: 8vw;
-  --c-s39: 6vw;
-  --c-s694: 14vw;
-  --c-lead-t: 12vw;
-  --c-lead-b: 8vw;
-  --c-head-mt: 12vw;
+  --c-lead: calc(7.2 * var(--u));
+  --c-head: calc(10 * var(--u));
+  --c-text: calc(4.6 * var(--u));
+  --c-small: calc(3.4 * var(--u));
+  --c-s26: calc(6 * var(--u));
+  --c-s347: calc(8 * var(--u));
+  --c-s39: calc(6 * var(--u));
+  --c-s694: calc(14 * var(--u));
+  --c-lead-t: calc(12 * var(--u));
+  --c-lead-b: calc(8 * var(--u));
+  --c-head-mt: calc(12 * var(--u));
+  /* The six columns of the page. From 1024px on: 60px of room at the sides, 30px between the columns, and the 4 columns at the sides grow with the
+     screen. Below 1024px the sides, the gaps and the room at the sides slide down in a straight line to the phone (390px), where there is
+     room for the text only: so the text column never jumps between one screen size and the next (before, it was a different layout below 900px). */
+  --cp: calc(4.1 * var(--u));
+  --cg: 0px;
+  --cs: 0px;
 }
 
 @media (min-width: 390px) {
   :root {
-    --c-lead: calc(25.6686px + 0.6183vw);
-    --c-head: calc(32.8075px + 1.5878vw);
-    --c-text: calc(17.1649px + 0.1987vw);
-    --c-small: calc(12.2307px + 0.2639vw);
-    --c-s26: calc(21.4168px + 0.5085vw);
-    --c-s347: calc(28.5347px + 0.6834vw);
-    --c-s39: calc(13.228px + 2.6082vw);
-    --c-s694: calc(44.4713px + 2.5971vw);
-    --c-lead-t: calc(37.7943px + 2.3091vw);
-    --c-lead-b: calc(28.5347px + 0.6834vw);
-    --c-head-mt: calc(59.2111px + -3.1823vw);
+    --c-lead: calc(25.6686px + calc(0.6183 * var(--u)));
+    --c-head: calc(32.8075px + calc(1.5878 * var(--u)));
+    --c-text: calc(17.1649px + calc(0.1987 * var(--u)));
+    --c-small: calc(12.2307px + calc(0.2639 * var(--u)));
+    --c-s26: calc(21.4168px + calc(0.5085 * var(--u)));
+    --c-s347: calc(28.5347px + calc(0.6834 * var(--u)));
+    --c-s39: calc(13.228px + calc(2.6082 * var(--u)));
+    --c-s694: calc(44.4713px + calc(2.5971 * var(--u)));
+    --c-lead-t: calc(37.7943px + calc(2.3091 * var(--u)));
+    --c-lead-b: calc(28.5347px + calc(0.6834 * var(--u)));
+    --c-head-mt: calc(59.2111px + calc(-3.1823 * var(--u)));
+    --cp: calc(6.94 * var(--u) - 11px);
+    --cg: max(0px, calc(4.73 * var(--u) - 18.4px));
+    --cs: max(0px, min(calc(14.24 * var(--u) - 55.5px), calc(11.94 * var(--u) - 32px)));
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --c-lead: min(3.125vw, 45px);
-    --c-head: min(4.7917vw, 69px);
-    --c-text: min(1.875vw, 27px);
-    --c-small: min(1.4583vw, 21px);
-    --c-s26: 2.6vw;
-    --c-s347: 3.47vw;
-    --c-s39: 3.9vw;
-    --c-s694: 6.94vw;
-    --c-lead-t: 6vw;
-    --c-lead-b: 3.47vw;
-    --c-head-mt: 2.6vw;
+    --c-lead: calc(3.125 * var(--u));
+    --c-head: calc(4.7917 * var(--u));
+    --c-text: calc(1.875 * var(--u));
+    --c-small: calc(1.4583 * var(--u));
+    --c-s26: calc(2.6 * var(--u));
+    --c-s347: calc(3.47 * var(--u));
+    --c-s39: calc(3.9 * var(--u));
+    --c-s694: calc(6.94 * var(--u));
+    --c-lead-t: calc(6 * var(--u));
+    --c-lead-b: calc(3.47 * var(--u));
+    --c-head-mt: calc(2.6 * var(--u));
+    --cp: 60px;
+    --cg: 30px;
+    --cs: calc(11.94 * var(--u) - 32px);
   }
 }
 
@@ -80,7 +92,7 @@ h1 {
 }
 
 .case .project--stacked .project__tag {
-  margin: 0.5vw 0 1vw;
+  margin: calc(0.5 * var(--u)) 0 calc(1 * var(--u));
 }
 
 .case .project {
@@ -100,7 +112,7 @@ h1 {
    image -> next title 137px, introduction -> first title 87px. */
 
 .case {
-  --case-gap: min(4vw, 67px);
+  --case-gap: calc(4 * var(--u));
   /* Sizes measured on zefs.website (Lausanne Regular there, Bricolage Grotesque here for now) */
   --lead-size: var(--c-lead); /* introduction */
   --head-size: var(--c-head); /* section title */
@@ -114,10 +126,14 @@ h1 {
   display: grid;
   /* The text column (3-4) is in the middle of the page: the two columns on the left and the two on the right have the same width,
      and the sides have the same padding */
-  grid-template-columns: 0.8fr 0.8fr 2.5fr 1fr 0.8fr 0.8fr;
-  column-gap: 30px;
-  padding-left: 60px;
-  padding-right: 60px;
+  grid-template-columns: var(--cs) var(--cs) 2.5fr 1fr var(--cs) var(--cs);
+  column-gap: var(--cg);
+  padding-left: var(--cp);
+  padding-right: var(--cp);
+  /* On a huge screen (over 2560px) the page stays as it is at 2560px, in the middle */
+  max-width: 2560px;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 /* Introduction: the same size as all the other texts of the page, in bold, in the same column of the text (3-4) */
@@ -198,7 +214,7 @@ h1 {
   height: auto;
   /* A soft shadow around the picture. It follows the shape of the picture, also when the
      background has been removed (transparent PNG) */
-  filter: drop-shadow(0 0.3vw 1.4vw rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, 0.28));
   margin: var(--c-s26) 0 var(--c-s694);
 }
 
@@ -208,7 +224,7 @@ h1 {
   grid-column: 3 / 5;
   /* The sides are wider than the text column by 2.5vw each: that is the room that the shadow of the
      pictures needs. Without it the box that scrolls would cut the shadow, and the box would be visible. */
-  margin: var(--c-s26) -2.5vw var(--c-s694);
+  margin: var(--c-s26) calc(-2.5 * var(--u)) var(--c-s694);
 }
 
 .case__slides {
@@ -231,7 +247,7 @@ h1 {
   flex: 0 0 100%;
   justify-content: center;
   align-items: center;
-  padding: 2vw 2.5vw 2.5vw; /* room for the shadow: the scroll box cuts everything that goes out of it */
+  padding: calc(2 * var(--u)) calc(2.5 * var(--u)) calc(2.5 * var(--u)); /* room for the shadow: the scroll box cuts everything that goes out of it */
   scroll-snap-align: center;
 }
 
@@ -240,8 +256,8 @@ h1 {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 40vw; /* the covers are tall: this keeps them smaller than the screen */
-  filter: drop-shadow(0 0.3vw 1.1vw rgba(0, 0, 0, 0.28)); /* a bit smaller than outside: it has to stay inside the room of the slide */
+  /* (max-height: see the tall pictures, further down: the covers are tall, this keeps them smaller than the screen) */
+  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(1.1 * var(--u)) rgba(0, 0, 0, 0.28)); /* a bit smaller than outside: it has to stay inside the room of the slide */
   margin: 0;
   -webkit-user-drag: none;
 }
@@ -249,13 +265,13 @@ h1 {
 .case__dots {
   display: flex;
   justify-content: center;
-  gap: 0.6vw;
-  margin-top: 1vw;
+  gap: calc(0.6 * var(--u));
+  margin-top: max(calc(1 * var(--u)), 10px);
 }
 
 .case__dot {
-  width: 0.9vw;
-  height: 0.9vw;
+  width: calc(0.9 * var(--u));
+  height: calc(0.9 * var(--u));
   min-width: 11px;
   min-height: 11px;
   padding: 0;
@@ -288,7 +304,7 @@ h1 {
   height: auto;
   margin: var(--c-s26) 0 0;
   background: #000;
-  filter: drop-shadow(0 0.5vw 1.6vw rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 calc(0.5 * var(--u)) calc(1.6 * var(--u)) rgba(0, 0, 0, 0.28));
 }
 
 /* A vertical video (a phone): it is not as wide as the column, it would be taller than the screen. It is as tall as it can be
@@ -296,7 +312,7 @@ h1 {
 .case__video--portrait {
   width: auto;
   max-width: 100%;
-  max-height: min(52vw, 85vh);
+  max-height: min(calc(52 * var(--u)), 85vh);
   justify-self: center;
 }
 
@@ -309,7 +325,7 @@ h1 {
   grid-column: 3 / 5;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.4vw;
+  gap: calc(1.4 * var(--u));
   margin: var(--c-s26) 0 var(--c-s694);
 }
 
@@ -326,7 +342,7 @@ h1 {
 
 .case__phase .case__caption.case__caption--below {
   grid-column: auto;
-  margin: 1vw 0 0;
+  margin: calc(1 * var(--u)) 0 0;
 }
 
 /* The pill that follows the mouse over the pictures: white, with an arrow to the left and one to the right */
@@ -338,9 +354,9 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.7vw;
+  gap: calc(0.7 * var(--u));
   height: var(--pill-height, 46px);
-  padding: 0 1.3vw;
+  padding: 0 calc(1.3 * var(--u));
   border: 1px solid #000;
   border-radius: 999px;
   background: #fff;
@@ -351,7 +367,7 @@ h1 {
 }
 
 .case__cursor svg {
-  width: 1.5vw;
+  width: calc(1.5 * var(--u));
   min-width: 18px;
   height: auto;
 }
@@ -381,7 +397,7 @@ h1 {
   grid-column: 3 / 5;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.4vw;
+  gap: calc(1.4 * var(--u));
   margin: var(--c-s26) 0 var(--c-s694);
 }
 
@@ -471,7 +487,7 @@ h1 {
   grid-column: 3 / 5;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 1.2vw;
+  gap: calc(1.2 * var(--u));
   margin: var(--c-s26) 0 0;
   padding: 0;
   list-style: none;
@@ -488,7 +504,7 @@ h1 {
 @media (max-width: 899px) {
   .case__palette {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4vw;
+    gap: calc(4 * var(--u));
   }
 }
 
@@ -671,7 +687,7 @@ h1 {
   transform-origin: center;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 679px) {
   .case__pair .case__logo-build--version {
     display: block;
     width: 100%;
@@ -684,10 +700,9 @@ h1 {
 
 /* The logo in the layouts of NCA (the same script): three versions of the logo, and for each one the pages (with the red guides)
    where it goes. Wider than the text column, like a pair. Without the script, the logos are already in their places. */
-@media (min-width: 900px) {
-  .case__logo-build--layouts {
-    grid-column: 2 / 6;
-  }
+
+.case__logo-build--layouts {
+  grid-column: 2 / 6;
 }
 
 .case__logo-build--layouts .nl-frame {
@@ -740,7 +755,7 @@ h1 {
   grid-column: 2 / 6;
   display: flex;
   align-items: flex-start;
-  gap: 1.4vw;
+  gap: calc(1.4 * var(--u));
   margin: var(--c-s347) 0 var(--c-s694);
 }
 
@@ -757,7 +772,7 @@ h1 {
   grid-column: 1 / -1;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 679px) {
   .case__pair {
     display: block;
   }
@@ -775,7 +790,6 @@ h1 {
 .case__photo--tall {
   width: auto;
   max-width: 100%;
-  max-height: 40vw;
 }
 
 /* An image that follows a text: a bit of air above it */
@@ -799,7 +813,7 @@ h1 {
 /* The caption of a slider starts at the top edge of the picture: the margin of the slider
    plus the space that the slide leaves above the picture */
 .case__slider ~ .case__caption {
-  margin-top: calc(var(--c-s26) + 2vw);
+  margin-top: calc(var(--c-s26) + calc(2 * var(--u)));
 }
 
 /* The arrow of the caption is a drawing (not a character): a character can turn into a colored emoji
@@ -845,7 +859,7 @@ h1 {
 .case__caption--below {
   grid-column: 3 / 5;
   max-width: none;
-  margin: 1.2vw 0 var(--c-s694);
+  margin: calc(1.2 * var(--u)) 0 var(--c-s694);
 }
 
 .case__caption.case__caption--below::before {
@@ -900,41 +914,18 @@ h1 {
   height: var(--c-s694);
 }
 
-/* --- Narrow screens (a phone, a small tablet) --------------------------------------------------
-   The six columns do not fit any more: everything goes in one column, the pictures take the whole width, and
-   the caption goes under its picture (with the arrow pointing up, to the picture). */
-@media (max-width: 899px) {
-  .case__intro,
-  .case__section {
-    display: block;
-    padding: 0 min(3.55556vw, 32px);
-  }
+/* --- Narrow screens ----------------------------------------------------------------------------
+   The page keeps its six columns at every width (see --cs, --cg and --cp at the top): so the text column never jumps. Only a few
+   things have to change when the screen gets smaller, each one at the width where it does not fit any more: */
 
-  .case__head {
-    display: flex;
-    align-items: baseline;
-  }
-
-  .case__number,
-  .case__heading {
-    margin-top: 0;
-  }
-
-  .case__head {
-    margin-top: var(--c-s694);
-  }
-
-  .case__number {
-    width: 12%;
+/* The column on the right (where the captions stand) is too narrow for a caption under about 1100px: the caption goes under its
+   picture (with the arrow pointing up, to the picture). */
+@media (max-width: 1099px) {
+  .case__caption {
+    grid-column: 3 / 5;
   }
 
   /* A picture that has a caption leaves the space under the caption, not under itself */
-  .case__photo,
-  .case__slider,
-  .case__tiles {
-    margin-bottom: var(--c-s694);
-  }
-
   .case__figure:has(> .case__caption) > .case__photo,
   .case__figure:has(> .case__caption) > .case__slider,
   .case__figure:has(> .case__caption) > .case__tiles {
@@ -945,37 +936,41 @@ h1 {
   .case__slider ~ .case__caption,
   .case__body + .case__figure > .case__caption,
   .case__caption.case__caption--below {
-    margin: 2.4vw 0 var(--c-s694);
+    margin: calc(2.4 * var(--u)) 0 var(--c-s694);
   }
 
-  /* The caption is under the picture: its arrow points up */
   .case__caption::before {
     transform: rotate(90deg);
     animation-name: arrow-hop-up;
   }
+}
 
-  /* The tall pictures (posts, whole feeds) can be as big as the screen allows */
-  .case__photo--tall,
-  .case__slide .case__photo {
-    max-height: min(120vw, 70vh);
+/* On a phone the two columns on the left are too narrow for the number of a section, so the number and the title go in a row
+   (the title starts where it would start in the grid, so nothing moves when the screen changes) */
+@media (max-width: 649px) {
+  .case__head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    margin-top: var(--c-head-mt);
   }
 
-  .case__slider {
-    margin-left: -3vw;
-    margin-right: -3vw;
+  .case__number,
+  .case__heading {
+    margin-top: 0;
   }
 
-  .case__slide {
-    padding: 3vw 3vw 4vw;
+  .case__number {
+    flex: none;
+    width: max(calc(var(--cs) + var(--cg)), 1.15em);
   }
+}
 
-  .case__dots {
-    margin-top: 2.5vw;
-  }
-
-  .case__big {
-    margin: var(--c-s694) 0;
-  }
+/* The tall pictures (posts, whole feeds, covers) are as big as the screen allows: a phone lets them be tall, a laptop keeps them
+   smaller than the screen (the height slides in a straight line between the two) */
+.case__photo--tall,
+.case__slide .case__photo {
+  max-height: min(max(calc(40 * var(--u)), calc(503.7px - 9.15 * var(--u))), max(70vh, calc(40 * var(--u))));
 }
 
 /* The title strip at the top of a case study is not covered by another strip (as the strips of the work list are),
@@ -992,12 +987,12 @@ h1 {
 
 /* A caption beside a slider (on a wide screen) can sit halfway down the slider instead of at its top edge: useful when the
    pictures in the slider have very different heights, so the top of the slider is empty space for some of them */
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   /* Same margins as the slider (so it is centered on it), plus a bit at the bottom: the dots under the pictures are
      part of the slider, and the caption has to be at the height of the pictures, not of the dots */
   .case__caption.case__caption--middle {
     align-self: center;
-    margin: var(--c-s26) 0 calc(var(--c-s694) + 2.4vw);
+    margin: var(--c-s26) 0 calc(var(--c-s694) + calc(2.4 * var(--u)));
   }
 }
 
@@ -1010,7 +1005,7 @@ h1 {
   min-width: 0;
   aspect-ratio: 707 / 398; /* the proportions of the card in the final picture */
   isolation: isolate;
-  filter: drop-shadow(0 0.3vw 1.4vw rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, 0.28));
 }
 
 .case__card-layer {
@@ -1035,7 +1030,7 @@ h1 {
   aspect-ratio: 754 / 425;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 679px) {
   .case__card {
     width: 100%;
   }
@@ -1142,10 +1137,9 @@ h1 {
 }
 
 /* A picture wider than the text column (columns 2 to 5, like a pair): the four posts of the routine of Staedtler. Its caption goes under it. */
-@media (min-width: 900px) {
-  .case__photo--wide {
-    grid-column: 2 / 6;
-  }
+
+.case__photo--wide {
+  grid-column: 2 / 6;
 }
 
 /* A video of a phone without a background: the shape of the phone cuts the video out (only the phone: no shadow and no background). The mask is inside the CSS
@@ -1159,7 +1153,7 @@ h1 {
 /* The construction of the logo of VIBE (js/vibe-logo-build.js): a purple panel, the sound waves that become the V, then the letters.
    Without the script it is the finished logo. */
 .case__logo-build--vibe {
-  filter: drop-shadow(0 0.3vw 1.4vw rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, 0.28));
 }
 
 .case__logo-build--vibe .vv-letter {

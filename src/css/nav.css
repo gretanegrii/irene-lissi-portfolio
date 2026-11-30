@@ -106,63 +106,57 @@ body {
   }
 }
 
+/* One unit for all the sizes in vw (see "calc(N * var(--u))" in all the sheets): 1vw up to a 2560px wide screen, then it stops, so the page
+   grows with the screen up to that size (and not further: on a huge screen it would be a poster). To change the limit, change 25.6px. */
+:root {
+  --u: min(1vw, 25.6px);
+}
+
 /* --- Fluid sizes ---------------------------------------------------------------
    Below 1024px everything is in vw (the tablet design); from 1024px to 1440px each size slides in a straight
    line to the laptop design (so nothing jumps); from 1440px it is the design of the 1680px screen, in vw, and in px
    above 1680px. */
 :root {
-  --n-side: 2.3438vw;
-  --n-list-y: 1.5625vw;
-  --n-gap: 0.7812vw;
-  --n-pad-t: 0.8789vw;
-  --n-pad-x: 1.5625vw;
-  --n-pad-b: 0.6836vw;
-  --n-radius: 3.125vw;
-  --n-font: 2.9297vw;
-  --n-pill: 4.4922vw;
+  --n-side: calc(2.3438 * var(--u));
+  --n-list-y: calc(1.5625 * var(--u));
+  --n-gap: calc(0.7812 * var(--u));
+  --n-pad-t: calc(0.8789 * var(--u));
+  --n-pad-x: calc(1.5625 * var(--u));
+  --n-pad-b: calc(0.6836 * var(--u));
+  --n-radius: calc(3.125 * var(--u));
+  --n-font: calc(2.9297 * var(--u));
+  --n-pill: calc(4.4922 * var(--u));
 }
 
 @media (min-width: 1024px) {
   :root {
-    --n-side: calc(32.4396px + -0.8242vw);
-    --n-list-y: calc(21.6264px + -0.5495vw);
-    --n-gap: calc(10.8132px + -0.2747vw);
-    --n-pad-t: calc(12.1651px + -0.3091vw);
-    --n-pad-x: calc(21.6264px + -0.5495vw);
-    --n-pad-b: calc(9.4613px + -0.2404vw);
-    --n-radius: calc(43.2528px + -1.0989vw);
-    --n-font: calc(27.8901px + 0.206vw);
-    --n-pill: calc(49.5165px + -0.3434vw);
+    --n-side: calc(32.4396px + calc(-0.8242 * var(--u)));
+    --n-list-y: calc(21.6264px + calc(-0.5495 * var(--u)));
+    --n-gap: calc(10.8132px + calc(-0.2747 * var(--u)));
+    --n-pad-t: calc(12.1651px + calc(-0.3091 * var(--u)));
+    --n-pad-x: calc(21.6264px + calc(-0.5495 * var(--u)));
+    --n-pad-b: calc(9.4613px + calc(-0.2404 * var(--u)));
+    --n-radius: calc(43.2528px + calc(-1.0989 * var(--u)));
+    --n-font: calc(27.8901px + calc(0.206 * var(--u)));
+    --n-pill: calc(49.5165px + calc(-0.3434 * var(--u)));
   }
 }
 
 @media (min-width: 1440px) {
   :root {
-    --n-side: 1.4286vw;
-    --n-list-y: 0.9524vw;
-    --n-gap: 0.4762vw;
-    --n-pad-t: 0.5357vw;
-    --n-pad-x: 0.9524vw;
-    --n-pad-b: 0.4167vw;
-    --n-radius: 1.9048vw;
-    --n-font: 2.1429vw;
-    --n-pill: 3.0952vw;
+    --n-side: calc(1.4286 * var(--u));
+    --n-list-y: calc(0.9524 * var(--u));
+    --n-gap: calc(0.4762 * var(--u));
+    --n-pad-t: calc(0.5357 * var(--u));
+    --n-pad-x: calc(0.9524 * var(--u));
+    --n-pad-b: calc(0.4167 * var(--u));
+    --n-radius: calc(1.9048 * var(--u));
+    --n-font: calc(2.1429 * var(--u));
+    --n-pill: calc(3.0952 * var(--u));
   }
 }
 
-@media (min-width: 1681px) {
-  :root {
-    --n-side: 24px;
-    --n-list-y: 16px;
-    --n-gap: 8px;
-    --n-pad-t: 8.9999px;
-    --n-pad-x: 16px;
-    --n-pad-b: 7.0001px;
-    --n-radius: 32px;
-    --n-font: 36px;
-    --n-pill: 52px;
-  }
-}
+
 
 /* --- Small screens: the pills of the menu are hidden, a button (hamburger) opens them -------- */
 /* The menu button does not exist on big screens */
@@ -172,7 +166,7 @@ body {
 
 @media (max-width: 767px) {
   .nav {
-    padding: 0 clamp(14px, 3.55556vw, 18px);
+    padding: 0 clamp(14px, calc(3.55556 * var(--u)), 18px);
   }
 
   /* The cover of the open menu: a layer with the color of the page, behind the bar. It is always there
@@ -212,7 +206,7 @@ body {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    padding: min(3.55556vw, 12px) 0;
+    padding: min(calc(3.55556 * var(--u)), 12px) 0;
   }
 
   .nav__item {
@@ -229,7 +223,7 @@ body {
     grid-row: 1;
     align-self: center;
     justify-self: start;
-    margin: 0 0 0 2.5vw;
+    margin: 0 0 0 calc(2.5 * var(--u));
   }
 
   .nav__item--toggle {
@@ -249,7 +243,7 @@ body {
   .nav__link {
     padding: 0.19em 0.46em 0.15em;
     border-radius: 999px;
-    font-size: min(11vw, 52px);
+    font-size: min(calc(11 * var(--u)), 52px);
   }
 
   /* The button: a circle as tall as the other things of the bar, with two lines */
@@ -307,11 +301,11 @@ body {
 
   .nav.is-open .nav__item:not(.nav__item--logo):not(.nav__item--back):not(.nav__item--toggle) {
     display: block;
-    margin-top: 2.5vw;
+    margin-top: calc(2.5 * var(--u));
   }
 
   .nav.is-open .nav__item:nth-child(1):not(.nav__item--logo):not(.nav__item--back):not(.nav__item--toggle) {
-    margin-top: 12vw; /* the first pill: some air under the logo */
+    margin-top: calc(12 * var(--u)); /* the first pill: some air under the logo */
   }
 
   body.is-menu-open {

@@ -7,94 +7,73 @@
    straight line to the laptop design; from 1024px it is the design of the 1680px screen, in vw (and in px
    above 1680px). */
 :root {
-  --a-pad-t: 28vw;
-  --a-pad-x: 3.5556vw;
-  --a-pad-b: 12vw;
-  --a-stmt: 10.5vw;
-  --a-stmt-mb: 14vw;
-  --a-text: 4.9vw;
-  --a-gap: 1.8vw;
-  --a-sk-mt: 7vw;
-  --a-sk-mb: 18vw;
-  --a-sk-pt: 2.2vw;
-  --a-sk-px: 4vw;
-  --a-sk-pb: 1.7vw;
-  --a-sk-r: 8vw;
-  --a-sk-fs: 4.4vw;
-  --a-row: 3.3vw;
-  --a-label: 4.8vw;
-  --a-cell: 1.6vw;
-  --a-block: 12vw;
+  --a-pad-t: calc(28 * var(--u));
+  --a-pad-x: calc(3.5556 * var(--u));
+  --a-pad-b: calc(12 * var(--u));
+  --a-stmt: calc(10.5 * var(--u));
+  --a-stmt-mb: calc(14 * var(--u));
+  --a-text: calc(4.9 * var(--u));
+  --a-gap: calc(1.8 * var(--u));
+  --a-sk-mt: calc(7 * var(--u));
+  --a-sk-mb: calc(18 * var(--u));
+  --a-sk-pt: calc(2.2 * var(--u));
+  --a-sk-px: calc(4 * var(--u));
+  --a-sk-pb: calc(1.7 * var(--u));
+  --a-sk-r: calc(8 * var(--u));
+  --a-sk-fs: calc(4.4 * var(--u));
+  --a-row: calc(3.3 * var(--u));
+  --a-label: calc(4.8 * var(--u));
+  --a-cell: calc(1.6 * var(--u));
+  --a-block: calc(12 * var(--u));
 }
 
 @media (min-width: 390px) {
   :root {
-    --a-pad-t: calc(88.2617px + 5.3688vw);
-    --a-pad-x: calc(13.3985px + 0.1201vw);
-    --a-pad-b: calc(37.7943px + 2.3091vw);
-    --a-stmt: calc(24.8963px + 4.1163vw);
-    --a-stmt-mb: calc(39.0541px + 3.9861vw);
-    --a-text: calc(17.3674px + 0.4468vw);
-    --a-gap: calc(8.3388px + -0.3381vw);
-    --a-sk-mt: calc(23.9364px + 0.8625vw);
-    --a-sk-mb: calc(44.0934px + 6.694vw);
-    --a-sk-pt: calc(10.4835px + -0.4881vw);
-    --a-sk-px: calc(19.1971px + -0.9223vw);
-    --a-sk-pb: calc(8.0838px + -0.3728vw);
-    --a-sk-r: calc(38.3942px + -1.8447vw);
-    --a-sk-fs: calc(14.2178px + 0.7544vw);
-    --a-row: calc(14.0379px + -0.2995vw);
-    --a-label: calc(20.157px + -0.3685vw);
-    --a-cell: calc(7.1179px + -0.2251vw);
-    --a-block: calc(47.2429px + -0.1136vw);
+    --a-pad-t: calc(88.2617px + calc(5.3688 * var(--u)));
+    --a-pad-x: calc(13.3985px + calc(0.1201 * var(--u)));
+    --a-pad-b: calc(37.7943px + calc(2.3091 * var(--u)));
+    --a-stmt: calc(24.8963px + calc(4.1163 * var(--u)));
+    --a-stmt-mb: calc(39.0541px + calc(3.9861 * var(--u)));
+    --a-text: calc(17.3674px + calc(0.4468 * var(--u)));
+    --a-gap: calc(8.3388px + calc(-0.3381 * var(--u)));
+    --a-sk-mt: calc(23.9364px + calc(0.8625 * var(--u)));
+    --a-sk-mb: calc(44.0934px + calc(6.694 * var(--u)));
+    --a-sk-pt: calc(10.4835px + calc(-0.4881 * var(--u)));
+    --a-sk-px: calc(19.1971px + calc(-0.9223 * var(--u)));
+    --a-sk-pb: calc(8.0838px + calc(-0.3728 * var(--u)));
+    --a-sk-r: calc(38.3942px + calc(-1.8447 * var(--u)));
+    --a-sk-fs: calc(14.2178px + calc(0.7544 * var(--u)));
+    --a-row: calc(14.0379px + calc(-0.2995 * var(--u)));
+    --a-label: calc(20.157px + calc(-0.3685 * var(--u)));
+    --a-cell: calc(7.1179px + calc(-0.2251 * var(--u)));
+    --a-block: calc(47.2429px + calc(-0.1136 * var(--u)));
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --a-pad-t: 13.9881vw;
-    --a-pad-x: 1.4286vw;
-    --a-pad-b: 6vw;
-    --a-stmt: 6.5476vw;
-    --a-stmt-mb: 7.8vw;
-    --a-text: 2.1429vw;
-    --a-gap: 0.4762vw;
-    --a-sk-mt: 3.2vw;
-    --a-sk-mb: 11vw;
-    --a-sk-pt: 0.5357vw;
-    --a-sk-px: 0.9524vw;
-    --a-sk-pb: 0.4167vw;
-    --a-sk-r: 1.9048vw;
-    --a-sk-fs: 2.1429vw;
-    --a-row: 1.0714vw;
-    --a-label: 1.6vw;
-    --a-cell: 0.47vw;
-    --a-block: 4.5vw;
+    --a-pad-t: calc(13.9881 * var(--u));
+    --a-pad-x: calc(1.4286 * var(--u));
+    --a-pad-b: calc(6 * var(--u));
+    --a-stmt: calc(6.5476 * var(--u));
+    --a-stmt-mb: calc(7.8 * var(--u));
+    --a-text: calc(2.1429 * var(--u));
+    --a-gap: calc(0.4762 * var(--u));
+    --a-sk-mt: calc(3.2 * var(--u));
+    --a-sk-mb: calc(11 * var(--u));
+    --a-sk-pt: calc(0.5357 * var(--u));
+    --a-sk-px: calc(0.9524 * var(--u));
+    --a-sk-pb: calc(0.4167 * var(--u));
+    --a-sk-r: calc(1.9048 * var(--u));
+    --a-sk-fs: calc(2.1429 * var(--u));
+    --a-row: calc(1.0714 * var(--u));
+    --a-label: calc(1.6 * var(--u));
+    --a-cell: calc(0.47 * var(--u));
+    --a-block: calc(4.5 * var(--u));
   }
 }
 
-@media (min-width: 1681px) {
-  :root {
-    --a-pad-t: 235.0001px;
-    --a-pad-x: 24px;
-    --a-pad-b: 100.8px;
-    --a-stmt: 110px;
-    --a-stmt-mb: 131.04px;
-    --a-text: 36px;
-    --a-gap: 8px;
-    --a-sk-mt: 53.76px;
-    --a-sk-mb: 184.8px;
-    --a-sk-pt: 8.9999px;
-    --a-sk-px: 16px;
-    --a-sk-pb: 7.0001px;
-    --a-sk-r: 32px;
-    --a-sk-fs: 36px;
-    --a-row: 18px;
-    --a-label: 26.88px;
-    --a-cell: 7.896px;
-    --a-block: 75.6px;
-  }
-}
+
 
 
 *,
@@ -259,7 +238,7 @@ body {
 }
 
 .about__photo {
-  --w: clamp(100px, 13vw, 260px);
+  --w: calc(24 * var(--u));
   position: absolute;
   z-index: 5;
   width: var(--w);
@@ -271,7 +250,7 @@ body {
   -webkit-user-select: none;
   -webkit-user-drag: none;
   will-change: transform;
-  filter: drop-shadow(0 0.4vw 0.9vw rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 calc(0.4 * var(--u)) calc(0.9 * var(--u)) rgba(0, 0, 0, 0.25));
   transition:
     scale 0.25s ease,
     rotate 0.25s ease,
@@ -288,7 +267,7 @@ body {
 /* In your hand: bigger, with a bigger shadow, and it follows the pointer without delay */
 .about__photo.is-held {
   cursor: grabbing;
-  filter: drop-shadow(0 1.2vw 1.8vw rgba(0, 0, 0, 0.32));
+  filter: drop-shadow(0 calc(1.2 * var(--u)) calc(1.8 * var(--u)) rgba(0, 0, 0, 0.32));
   transition:
     scale 0.2s ease,
     rotate 0.12s ease-out,
@@ -312,42 +291,44 @@ body {
 }
 
 .about__photo--1 {
-  top: 7vw;
-  right: calc(var(--a-pad-x) + 3vw); /* on the right, a little in from the margin of the page */
+  top: calc(24 * var(--u));
+  right: calc(var(--a-pad-x) + calc(3 * var(--u))); /* on the right, a little in from the margin of the page */
   rotate: -6deg;
 }
 
 .about__photo--2 {
   /* a polaroid like the first one: it takes the same width (the --w of .about__photo) */
-  top: 26vw; /* just above the paragraph "Ho studiato Grafica a Pavia" */
+  top: calc(74 * var(--u)); /* just above the paragraph "Ho studiato Grafica a Pavia" */
   left: 5%;
   rotate: 5deg;
 }
 
-/* On a very big screen the sizes stop growing: so the tops stop too */
-@media (min-width: 1681px) {
+/* The size and the tops of the photos slide in a straight line from the phone (390px) to the laptop (1024px): on a phone they are bigger and
+   lower, on a laptop smaller and higher. So nothing jumps between one screen size and the next. */
+@media (min-width: 390px) {
   .about__photo {
-    --w: 230px;
+    --w: calc(70px + calc(6.15 * var(--u)));
   }
 
-  .about__photo--1 { top: 110px; }
-  .about__photo--2 { top: 440px; }
+  .about__photo--1 {
+    top: calc(107.1px - calc(3.45 * var(--u)));
+  }
+
+  .about__photo--2 {
+    top: calc(302.4px - calc(3.53 * var(--u)));
+  }
 }
 
-@media (max-width: 1023px) {
+@media (min-width: 1024px) {
   .about__photo {
-    --w: 17vw;
+    --w: max(100px, calc(13 * var(--u)));
   }
 
-  .about__photo--1 { top: 14vw; right: calc(var(--a-pad-x) + 3vw); }
-  .about__photo--2 { top: 34vw; left: 6%; }
-}
-
-@media (max-width: 640px) {
-  .about__photo {
-    --w: 24vw;
+  .about__photo--1 {
+    top: calc(7 * var(--u));
   }
 
-  .about__photo--1 { top: 24vw; right: calc(var(--a-pad-x) + 3vw); }
-  .about__photo--2 { top: 74vw; left: 5%; }
+  .about__photo--2 {
+    top: calc(26 * var(--u));
+  }
 }

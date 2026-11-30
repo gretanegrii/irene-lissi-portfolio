@@ -122,12 +122,13 @@ body {
 .home__tagline {
   z-index: 2;
   position: fixed;
-  bottom: calc(var(--footer-h) + 1.4vw); /* above the footer, whatever its height is */
+  bottom: calc(var(--footer-h) + calc(1.4 * var(--u))); /* above the footer, whatever its height is */
   left: 0;
   width: 100%;
   margin: 0;
-  padding: 0 1.42857vw;
-  font-size: max(1.5vw, 15px);
+  padding: 0 calc(1.42857 * var(--u));
+  font-size: max(calc(1.5 * var(--u)), 16px);
+  line-height: 1.15;
   text-align: center;
 }
 
@@ -141,10 +142,6 @@ body {
     display: inline;
   }
 
-  .home__tagline {
-    font-size: clamp(16px, 4.2vw, 18px);
-    line-height: 1.15;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

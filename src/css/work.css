@@ -39,110 +39,92 @@ a {
    anchors (phone 390px, tablet 1024px, laptop 1440px). From 1440px it is the design of the 1680px screen,
    in vw (and in px above 1680px). Made with the same numbers as the reference, anacuna.com. */
 :root {
-  --w-title: 15.5556vw;
-  --w-overlap: 7.1111vw;
-  --w-pad-t: 3.1111vw;
-  --w-pad-x: 3.5556vw;
-  --w-pad-b: 0.4444vw;
-  --w-tag-mt: 0vw;
-  --w-tag-ml: 1.7778vw;
-  --w-tag-pt: 1.1111vw;
-  --w-tag-px: 3.1111vw;
-  --w-tag-pb: 0.8889vw;
-  --w-tag-r: 7.1111vw;
-  --w-tag-fs: 3.5556vw;
-  --w-top: 17.9487vw;
-  --w-list-top: 38.4615vw;
-  --w-nudge: -1.8462vw;
+  --w-title: calc(15.5556 * var(--u));
+  --w-overlap: calc(7.1111 * var(--u));
+  --w-pad-t: calc(3.1111 * var(--u));
+  --w-pad-x: calc(3.5556 * var(--u));
+  --w-pad-b: calc(0.4444 * var(--u));
+  --w-tag-mt: calc(0 * var(--u));
+  --w-tag-ml: calc(1.7778 * var(--u));
+  --w-tag-pt: calc(1.1111 * var(--u));
+  --w-tag-px: calc(3.1111 * var(--u));
+  --w-tag-pb: calc(0.8889 * var(--u));
+  --w-tag-r: calc(7.1111 * var(--u));
+  --w-tag-fs: calc(3.5556 * var(--u));
+  --w-top: calc(17.9487 * var(--u));
+  --w-list-top: calc(38.4615 * var(--u));
+  --w-nudge: calc(-1.8462 * var(--u));
   /* room above the list: the navbar and the two pills (row / grid) have to fit */
   --w-list-room: max(var(--w-list-top), 90px);
 }
 
 @media (min-width: 390px) {
   :root {
-    --w-title: calc(48.774px + 3.0494vw);
-    --w-overlap: calc(25.1087px + 0.673vw);
-    --w-pad-t: calc(10.985px + 0.2944vw);
-    --w-pad-x: calc(12.5544px + 0.3365vw);
-    --w-pad-b: calc(1.5692px + 0.0421vw);
-    --w-tag-mt: calc(-7.3817px + 1.8927vw);
-    --w-tag-ml: calc(6.2771px + 0.1682vw);
-    --w-tag-pt: calc(1.4626px + 0.7361vw);
-    --w-tag-px: calc(9.7547px + 0.6099vw);
-    --w-tag-pb: calc(1.2932px + 0.5573vw);
-    --w-tag-r: calc(25.1087px + 0.673vw);
-    --w-tag-fs: calc(12.5544px + 0.3365vw);
-    --w-top: calc(60.1577px + 2.5237vw);
-    --w-list-top: calc(97.7129px + 13.4069vw);
-    --w-nudge: calc(-5.1085px + -0.5363vw);
+    --w-title: calc(48.774px + calc(3.0494 * var(--u)));
+    --w-overlap: calc(25.1087px + calc(0.673 * var(--u)));
+    --w-pad-t: calc(10.985px + calc(0.2944 * var(--u)));
+    --w-pad-x: calc(12.5544px + calc(0.3365 * var(--u)));
+    --w-pad-b: calc(1.5692px + calc(0.0421 * var(--u)));
+    --w-tag-mt: calc(-7.3817px + calc(1.8927 * var(--u)));
+    --w-tag-ml: calc(6.2771px + calc(0.1682 * var(--u)));
+    --w-tag-pt: calc(1.4626px + calc(0.7361 * var(--u)));
+    --w-tag-px: calc(9.7547px + calc(0.6099 * var(--u)));
+    --w-tag-pb: calc(1.2932px + calc(0.5573 * var(--u)));
+    --w-tag-r: calc(25.1087px + calc(0.673 * var(--u)));
+    --w-tag-fs: calc(12.5544px + calc(0.3365 * var(--u)));
+    --w-top: calc(60.1577px + calc(2.5237 * var(--u)));
+    --w-list-top: calc(97.7129px + calc(13.4069 * var(--u)));
+    --w-nudge: calc(-5.1085px + calc(-0.5363 * var(--u)));
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --w-title: calc(44.8351px + 3.4341vw);
-    --w-overlap: calc(43.2528px + -1.0989vw);
-    --w-pad-t: calc(18.9232px + -0.4808vw);
-    --w-pad-x: calc(21.6264px + -0.5495vw);
-    --w-pad-b: calc(2.7032px + -0.0687vw);
-    --w-tag-mt: calc(16.2196px + -0.4121vw);
-    --w-tag-ml: calc(10.8132px + -0.2747vw);
-    --w-tag-pt: calc(12.165px + -0.3091vw);
-    --w-tag-px: calc(21.6264px + -0.5495vw);
-    --w-tag-pb: calc(9.4614px + -0.2404vw);
-    --w-tag-r: calc(43.2528px + -1.0989vw);
-    --w-tag-fs: calc(17.4065px + -0.1374vw);
-    --w-top: calc(116.2417px + -2.9533vw);
-    --w-list-top: calc(317.6372px + -8.07vw);
-    --w-nudge: calc(-36.6923px + 2.5481vw);
+    --w-title: calc(44.8351px + calc(3.4341 * var(--u)));
+    --w-overlap: calc(43.2528px + calc(-1.0989 * var(--u)));
+    --w-pad-t: calc(18.9232px + calc(-0.4808 * var(--u)));
+    --w-pad-x: calc(21.6264px + calc(-0.5495 * var(--u)));
+    --w-pad-b: calc(2.7032px + calc(-0.0687 * var(--u)));
+    --w-tag-mt: calc(16.2196px + calc(-0.4121 * var(--u)));
+    --w-tag-ml: calc(10.8132px + calc(-0.2747 * var(--u)));
+    --w-tag-pt: calc(12.165px + calc(-0.3091 * var(--u)));
+    --w-tag-px: calc(21.6264px + calc(-0.5495 * var(--u)));
+    --w-tag-pb: calc(9.4614px + calc(-0.2404 * var(--u)));
+    --w-tag-r: calc(43.2528px + calc(-1.0989 * var(--u)));
+    --w-tag-fs: calc(17.4065px + calc(-0.1374 * var(--u)));
+    --w-top: calc(116.2417px + calc(-2.9533 * var(--u)));
+    --w-list-top: calc(317.6372px + calc(-8.07 * var(--u)));
+    --w-nudge: calc(-36.6923px + calc(2.5481 * var(--u)));
   }
 }
 
 @media (min-width: 1440px) {
   :root {
-    --w-title: 6.5476vw;
-    --w-overlap: 1.9048vw;
-    --w-pad-t: 0.8333vw;
-    --w-pad-x: 0.9524vw;
-    --w-pad-b: 0.1191vw;
-    --w-tag-mt: 0.7143vw;
-    --w-tag-ml: 0.4762vw;
-    --w-tag-pt: 0.5357vw;
-    --w-tag-px: 0.9524vw;
-    --w-tag-pb: 0.4167vw;
-    --w-tag-r: 1.9048vw;
-    --w-tag-fs: 1.0714vw;
-    --w-top: 5.119vw;
-    --w-list-top: 13.9881vw;
+    --w-title: calc(6.5476 * var(--u));
+    --w-overlap: calc(1.9048 * var(--u));
+    --w-pad-t: calc(0.8333 * var(--u));
+    --w-pad-x: calc(0.9524 * var(--u));
+    --w-pad-b: calc(0.1191 * var(--u));
+    --w-tag-mt: calc(0.7143 * var(--u));
+    --w-tag-ml: calc(0.4762 * var(--u));
+    --w-tag-pt: calc(0.5357 * var(--u));
+    --w-tag-px: calc(0.9524 * var(--u));
+    --w-tag-pb: calc(0.4167 * var(--u));
+    --w-tag-r: calc(1.9048 * var(--u));
+    --w-tag-fs: calc(1.0714 * var(--u));
+    --w-top: calc(5.119 * var(--u));
+    --w-list-top: calc(13.9881 * var(--u));
     --w-nudge: 0px;
   }
 }
 
-@media (min-width: 1681px) {
-  :root {
-    --w-title: 110px;
-    --w-overlap: 32px;
-    --w-pad-t: 13.9999px;
-    --w-pad-x: 16px;
-    --w-pad-b: 2px;
-    --w-tag-mt: 12.0001px;
-    --w-tag-ml: 8px;
-    --w-tag-pt: 8.9999px;
-    --w-tag-px: 16px;
-    --w-tag-pb: 7.0001px;
-    --w-tag-r: 32px;
-    --w-tag-fs: 18px;
-    --w-top: 86px;
-    --w-list-top: 235.0001px;
-    --w-nudge: 0px;
-  }
-}
+
 
 /* --- Page --------------------------------------------------------------- */
 
 .work {
   padding-top: var(--w-top);
-  padding-bottom: 6vw; /* room for the footer */
+  padding-bottom: calc(6 * var(--u)); /* room for the footer */
   min-height: 100vh;
 }
 
@@ -224,7 +206,7 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: max(19.8vw, 64px);
+    width: max(calc(19.8 * var(--u)), 64px);
     border-right: 1px solid #000;
     background: #fff;
     visibility: hidden;
@@ -247,8 +229,8 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: max(8.7vw, 34px);
-    height: max(8.7vw, 34px);
+    width: max(calc(8.7 * var(--u)), 34px);
+    height: max(calc(8.7 * var(--u)), 34px);
     border: 1px solid #000;
     border-radius: 50%;
     color: #000;
@@ -305,8 +287,8 @@ a {
   position: absolute;
   bottom: 0;
   left: 73.6%;
-  width: 16vw;
-  height: 10.66667vw;
+  width: calc(16 * var(--u));
+  height: calc(10.66667 * var(--u));
   object-fit: cover;
   pointer-events: none;
   transform: translateY(110%);
@@ -333,12 +315,7 @@ a {
   }
 }
 
-@media (min-width: 1681px) {
-  .project__thumb {
-    width: 269px;
-    height: 179px;
-  }
-}
+
 
 /* Opening a case study (work.js): the strips stop reacting to the mouse,
    the chosen one keeps its color while the others slide away */
@@ -380,11 +357,7 @@ body.is-opening {
 }
 
 /* On a small screen the strips are low: the pill sits at the top, so the next strip does not cover it */
-@media (max-width: 700px) {
-  .project__tag {
-    margin-top: 0;
-  }
-}
+
 
 /* --- Two views: row (the strips) and grid (the pictures) -------------------------------------------
    The choice is in data-view of <html> (set by work.js, remembered in the browser). */
@@ -428,11 +401,9 @@ body.is-opening {
 }
 
 /* On a phone the two view pills are bigger (16px text, about 34px tall), so they are easy to see and to hit */
-@media (max-width: 767px) {
-  .work__view,
-  .work__view-btn {
-    font-size: max(16px, var(--w-tag-fs));
-  }
+.work__view,
+.work__view-btn {
+  font-size: max(16px, var(--w-tag-fs));
 }
 
 /* The two view pills are small: on a touch screen the area that reacts to a finger is bigger than the pill (at least 44px tall) */
@@ -518,14 +489,14 @@ body.is-opening {
 
 @media (hover: hover) {
   .work__cell:hover .work__cell-pic {
-    transform: translateY(-0.5vw);
-    box-shadow: 0 0.6vw 1.4vw rgba(0, 0, 0, 0.25);
+    transform: translateY(calc(-0.5 * var(--u)));
+    box-shadow: 0 calc(0.6 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, 0.25);
   }
 }
 
 .work__cell-title {
   margin: max(10px, calc(var(--w-pad-x) * 0.8)) 0 0;
-  font-size: clamp(14px, 1.5vw, 26px);
+  font-size: max(14px, calc(1.5 * var(--u)));
   font-weight: 400;
   line-height: 1.05;
   text-transform: uppercase;

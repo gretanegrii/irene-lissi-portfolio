@@ -5,23 +5,16 @@
 /* Fluid sizes: the numbers of the 1680px screen (in vw), but never smaller than a readable minimum, so the
    footer does not jump between one screen size and the next. */
 :root {
-  --f-size: max(1.07143vw, 11.5px);
-  --f-pad-t: max(0.65vw, 7px);
-  --f-pad-b: max(0.6vw, 6.5px);
-  --f-pad-x: max(1.42857vw, 14px);
+  --f-size: max(calc(1.07143 * var(--u)), 11.5px);
+  --f-pad-t: max(calc(0.65 * var(--u)), 7px);
+  --f-pad-b: max(calc(0.6 * var(--u)), 6.5px);
+  --f-pad-x: max(calc(1.42857 * var(--u)), 14px);
   /* The height of the footer (border + padding + one line of text): the work page needs it, so that the
      last strip is cut by the line of the footer */
   --footer-h: calc(var(--f-size) * 1.2 + var(--f-pad-t) + var(--f-pad-b) + 1px);
 }
 
-@media (min-width: 1681px) {
-  :root {
-    --f-size: 18px;
-    --f-pad-t: 11px;
-    --f-pad-b: 10px;
-    --f-pad-x: 24px;
-  }
-}
+
 
 .site-footer {
   position: fixed;

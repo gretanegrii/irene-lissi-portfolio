@@ -6,66 +6,52 @@
    straight line to the laptop design; from 1024px it is the design of the 1680px screen, in vw (and in px
    above 1680px). */
 :root {
-  --c-pad-t: 36vw;
-  --c-pad-x: 3.5556vw;
-  --c-pad-b: 22vw;
-  --c-stmt: 10.5vw;
-  --c-stmt-mb: 8vw;
-  --c-gap: 1.8vw;
-  --c-pt: 2.2vw;
-  --c-px: 4vw;
-  --c-pb: 1.7vw;
-  --c-r: 8vw;
-  --c-fs: 4.4vw;
+  --c-pad-t: calc(36 * var(--u));
+  --c-pad-x: calc(3.5556 * var(--u));
+  --c-pad-b: calc(22 * var(--u));
+  --c-stmt: calc(10.5 * var(--u));
+  --c-stmt-mb: calc(8 * var(--u));
+  --c-gap: calc(1.8 * var(--u));
+  --c-pt: calc(2.2 * var(--u));
+  --c-px: calc(4 * var(--u));
+  --c-pb: calc(1.7 * var(--u));
+  --c-r: calc(8 * var(--u));
+  --c-fs: calc(4.4 * var(--u));
 }
 
 @media (min-width: 390px) {
   :root {
-    --c-pad-t: calc(138.6541px + 0.4477vw);
-    --c-pad-x: calc(13.3985px + 0.1201vw);
-    --c-pad-b: calc(88.1868px + -0.612vw);
-    --c-stmt: calc(24.8963px + 4.1163vw);
-    --c-stmt-mb: calc(25.1962px + 1.5394vw);
-    --c-gap: calc(8.3388px + -0.3381vw);
-    --c-pt: calc(10.4835px + -0.4881vw);
-    --c-px: calc(19.1971px + -0.9223vw);
-    --c-pb: calc(8.0838px + -0.3728vw);
-    --c-r: calc(38.3942px + -1.8447vw);
-    --c-fs: calc(14.2178px + 0.7544vw);
+    --c-pad-t: calc(138.6541px + calc(0.4477 * var(--u)));
+    --c-pad-x: calc(13.3985px + calc(0.1201 * var(--u)));
+    --c-pad-b: calc(88.1868px + calc(-0.612 * var(--u)));
+    --c-stmt: calc(24.8963px + calc(4.1163 * var(--u)));
+    --c-stmt-mb: calc(25.1962px + calc(1.5394 * var(--u)));
+    --c-gap: calc(8.3388px + calc(-0.3381 * var(--u)));
+    --c-pt: calc(10.4835px + calc(-0.4881 * var(--u)));
+    --c-px: calc(19.1971px + calc(-0.9223 * var(--u)));
+    --c-pb: calc(8.0838px + calc(-0.3728 * var(--u)));
+    --c-r: calc(38.3942px + calc(-1.8447 * var(--u)));
+    --c-fs: calc(14.2178px + calc(0.7544 * var(--u)));
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --c-pad-t: 13.9881vw;
-    --c-pad-x: 1.4286vw;
-    --c-pad-b: 8vw;
-    --c-stmt: 6.5476vw;
-    --c-stmt-mb: 4vw;
-    --c-gap: 0.4762vw;
-    --c-pt: 0.5357vw;
-    --c-px: 0.9524vw;
-    --c-pb: 0.4167vw;
-    --c-r: 1.9048vw;
-    --c-fs: 2.1429vw;
+    --c-pad-t: calc(13.9881 * var(--u));
+    --c-pad-x: calc(1.4286 * var(--u));
+    --c-pad-b: calc(8 * var(--u));
+    --c-stmt: calc(6.5476 * var(--u));
+    --c-stmt-mb: calc(4 * var(--u));
+    --c-gap: calc(0.4762 * var(--u));
+    --c-pt: calc(0.5357 * var(--u));
+    --c-px: calc(0.9524 * var(--u));
+    --c-pb: calc(0.4167 * var(--u));
+    --c-r: calc(1.9048 * var(--u));
+    --c-fs: calc(2.1429 * var(--u));
   }
 }
 
-@media (min-width: 1681px) {
-  :root {
-    --c-pad-t: 235.0001px;
-    --c-pad-x: 24px;
-    --c-pad-b: 134.4px;
-    --c-stmt: 110px;
-    --c-stmt-mb: 67.2px;
-    --c-gap: 8px;
-    --c-pt: 8.9999px;
-    --c-px: 16px;
-    --c-pb: 7.0001px;
-    --c-r: 32px;
-    --c-fs: 36px;
-  }
-}
+
 
 *,
 *::before,
