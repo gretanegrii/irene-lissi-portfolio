@@ -122,7 +122,8 @@ h1 {
 }
 
 .case__intro,
-.case__section {
+.case__section,
+.case__next {
   display: grid;
   /* The text column (3-4) is in the middle of the page: the two columns on the left and the two on the right have the same width,
      and the sides have the same padding */
@@ -917,11 +918,12 @@ h1 {
 
 /* --- Next work: at the end of every case study --- */
 .case__next {
-  grid-column: 3 / 5;
-  margin: var(--c-s694) 0 0;
+  margin-top: var(--c-s694);
 }
 
 .case__next-link {
+  /* The nav is a grid too (see above): the link spans the text column (3-4), which is in the middle of the page */
+  grid-column: 3 / 5;
   display: flex;
   flex-direction: column;
   gap: 0.35em;
