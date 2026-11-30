@@ -1184,3 +1184,8 @@ h1 {
 .case__logo-build--vibe:not(.is-animated) .vv-waves {
   display: none;
 }
+
+/* A tall picture alone (not in a carousel) is centered in the column, like in a carousel (otherwise it stays on the left) */
+.case__figure > .case__photo--tall {
+  justify-self: center;
+}
