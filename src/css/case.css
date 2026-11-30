@@ -221,6 +221,7 @@ h1 {
 /* Slider: the pictures are side by side and you move between them (click on the left or on the right half,
    drag, swipe, or the arrow keys). Under it, one dot for each picture. */
 .case__slider {
+  position: relative;
   grid-column: 3 / 5;
   /* The sides are wider than the text column by 2.5vw each: that is the room that the shadow of the
      pictures needs. Without it the box that scrolls would cut the shadow, and the box would be visible. */
@@ -912,6 +913,139 @@ h1 {
 
 .case__end {
   height: var(--c-s694);
+}
+
+/* --- Next work: at the end of every case study --- */
+.case__next {
+  grid-column: 3 / 5;
+  margin: var(--c-s694) 0 0;
+}
+
+.case__next-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: calc(1.6 * var(--u)) calc(1.8 * var(--u));
+  min-height: 48px;
+  border: 1px solid #000;
+  border-radius: calc(1.2 * var(--u));
+  color: inherit;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.case__next-label {
+  font-size: var(--small-size);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.case__next-title {
+  font-size: max(calc(2.2 * var(--u)), 18px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.case__next-title::after {
+  content: " →";
+}
+
+.case__next-link:hover,
+.case__next-link:focus-visible {
+  background: #000;
+  color: var(--page-bg, var(--bg));
+}
+
+/* --- Zoom on the pictures --- */
+img.is-zoomable {
+  cursor: zoom-in;
+}
+
+.case__zoom {
+  position: absolute;
+  top: calc(1 * var(--u));
+  right: calc(3.5 * var(--u));
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  cursor: zoom-in;
+}
+
+.case__zoom[hidden] {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: rgba(0, 0, 0, 0.97);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* margin:auto centres the picture when it is smaller than the screen and keeps it scrollable when it is bigger */
+.lightbox__img {
+  display: block;
+  flex: none;
+  margin: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  max-height: 100dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.lightbox__img.is-zoomed {
+  max-width: none;
+  max-height: none;
+  width: max(250vw, 1600px);
+  cursor: zoom-out;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
 }
 
 /* --- Narrow screens ----------------------------------------------------------------------------
