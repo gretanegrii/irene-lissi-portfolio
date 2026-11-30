@@ -1184,3 +1184,8 @@ h1 {
 .case__logo-build--vibe:not(.is-animated) .vv-waves {
   display: none;
 }
+
+/* A pair of pictures with a caption under it: the pair leaves the space under the caption, not under itself */
+.case__figure:has(> .case__caption--below) > .case__pair {
+  margin-bottom: 0;
+}
