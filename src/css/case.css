@@ -1030,6 +1030,36 @@ html.lightbox-open {
   cursor: zoom-out;
 }
 
+.lightbox__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+}
+
+.lightbox__arrow[hidden] {
+  display: none;
+}
+
+.lightbox__arrow--prev {
+  left: 12px;
+}
+
+.lightbox__arrow--next {
+  right: 12px;
+}
+
 .lightbox__close {
   position: absolute;
   top: 12px;
