@@ -1,15 +1,29 @@
 // Home: a trail of pictures follows the cursor (or the finger, when you drag it), like the home of madeinhaus.com.
 // The same picture comes out three times in a row, then another one three times, then another one, in a random order:
 // so the cursor leaves a strip of different pictures. They come out at once and go away at once, after a short time.
-// The pictures are cutouts of her projects (assets/img/home-trail, trail-1.png ... trail-N.png: change COUNT when you add or remove one).
+// The pictures are cut-outs of her works: the list is below.
 
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reducedMotion.matches) return;
 
-  const COUNT = 19; // how many pictures there are in assets/img/home-trail
-  const LOAD_AT_ONCE = 8; // the first ones load at once, the others after the page has loaded (there are many, and they are heavy)
-  const FILES = Array.from({ length: COUNT }, (_, i) => `../assets/img/home-trail/trail-${i + 1}.png`);
+  const W = "../assets/img/works/";
+  const FILES = [
+    "1-reblend/book-cover.png",
+    "4-nca/shot-2.jpg",
+    "9-interview/spread-2.png",
+    "12-dualita/twins-spread.png",
+    "12-dualita/book-open.png",
+    "13-life-leaf/leaf-cover.png",
+    "10-quieta-distanza/vinyl-mockup.png",
+    "13-life-leaf/life-cover.png",
+    "13-life-leaf/spread-red-leaf.png",
+    "1-reblend/bottle-2.png",
+    "2-logopedista/business-card.jpg",
+    "6-cmdz/key-cutout.png",
+    "1-reblend/manual-pink.png",
+  ].map((f) => W + f);
+  const LOAD_AT_ONCE = 8; // the first ones load at once, the others after the page has loaded
   const STAMPS_PER_PICTURE = 3; // the same picture comes out three times, then the next one
   const LIFE = 450; // ms a picture stays before it is gone (at once, without fading)
   const MAX_ON_SCREEN = 22; // the oldest ones are reused, the page does not fill up
