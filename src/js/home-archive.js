@@ -11,24 +11,20 @@
 
   // src is the path from src/index.html. Reblend: the cover of the book. The others are placeholders (the cutouts of the trail).
   const PIECES_DESKTOP = [
-    { src: "../assets/img/works/9-interview/spread-1.webp", x: 64, y: 40, w: 20, r: -2, p1: true },
-    { src: "../assets/img/works/1-reblend/book-cover.png", x: 18, y: 26, w: 14, r: -3, p1: true },
-    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup.png", x: 86, y: 78, w: 14, r: -3, p1: true },
-    { src: "../assets/img/works/10-quieta-distanza/cover-artwork.jpg", x: 84, y: 26, w: 11, r: 2, p1: true },
-    { src: "../assets/img/works/13-life-leaf/spread-red-leaf.png", x: 26, y: 72, w: 11, r: -2 },
-    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup-back.png", x: 10, y: 50, w: 11, r: -2 },
-    { src: "../assets/img/works/4-nca/mockup-led.jpg", x: 60, y: 84, w: 9, r: 2 },
-    { src: "../assets/img/works/12-dualita/adults-spread.png", x: 44, y: 30, w: 8, r: 1 },
-    { src: "../assets/img/works/4-nca/shot-7.jpg", x: 30, y: 14, w: 8, r: -2 },
-    { src: "../assets/img/works/13-life-leaf/leaf-cover.png", x: 90, y: 12, w: 6, r: 3 },
-    { src: "../assets/img/home-trail/trail-7.png", x: 52, y: 8, w: 5, r: -2 },
-    { src: "../assets/img/works/1-reblend/bottle-4.png", x: 94, y: 50, w: 5, r: 3 },
-    { src: "../assets/img/works/1-reblend/bottle-1.png", x: 6, y: 82, w: 5, r: -3 },
-    { src: "../assets/img/works/2-logopedista/card-front.png", x: 22, y: 88, w: 8, r: -2, glow: true },
+    // Cluster A, top left, next to the I (not touching it): three overlapping pieces
+    { src: "../assets/img/works/1-reblend/book-cover.png", x: 12, y: 28, w: 12, r: -3, p1: true },
+    { src: "../assets/img/works/13-life-leaf/spread-red-leaf.png", x: 22, y: 18, w: 8, r: -2 },
+    { src: "../assets/img/works/12-dualita/adults-spread.png", x: 32, y: 11, w: 6, r: 1 },
+    // Cluster B, bottom right, next to LISSI: a big photo and a smaller Polaroid that overlaps it
+    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup.png", x: 82, y: 74, w: 20, r: -3, p1: true },
+    { src: "../assets/img/works/9-interview/spread-1.webp", x: 68, y: 86, w: 11, r: -2, p1: true },
+    // Two isolated pieces, for balance
+    { src: "../assets/img/works/1-reblend/bottle-1.png", x: 88, y: 12, w: 5, r: -3 },
+    { src: "../assets/img/works/2-logopedista/card-front.png", x: 24, y: 88, w: 8, r: -2, glow: true },
   ];
 
   const PIECES_MOBILE = [
-    { src: "../assets/img/works/9-interview/spread-1.webp", x: 50, y: 44, w: 46, r: -2, p1: true },
+    { src: "../assets/img/works/9-interview/spread-1.webp", x: 62, y: 20, w: 38, r: -2, p1: true },
     { src: "../assets/img/works/1-reblend/book-cover.png", x: 24, y: 16, w: 30, r: -3, p1: true },
     { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup.png", x: 22, y: 76, w: 36, r: -3, p1: true },
     { src: "../assets/img/works/10-quieta-distanza/cover-artwork.jpg", x: 76, y: 36, w: 26, r: 2, p1: true },
