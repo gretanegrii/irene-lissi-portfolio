@@ -150,56 +150,6 @@ body {
   }
 }
 
-/* The name waits for the pictures on the first visit (js/home-archive.js), then it comes in softly */
-.archive-wait .home__title,
-.archive-wait .home__tagline {
-  opacity: 0;
-}
-
-.home__title,
-.home__tagline {
-  transition: opacity 1s ease;
-}
-
-/* The archive (js/home-archive.js): the pictures lie under the name and the sentence, and can be dragged over the whole page */
-.home__archive {
-  position: fixed;
-  inset: 0;
-  bottom: var(--footer-h); /* the pictures stop above the footer, so the legal line is never covered */
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.archive__piece {
-  position: absolute;
-  height: auto;
-  max-width: none;
-  pointer-events: auto;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-drag: none;
-  will-change: transform, opacity;
-}
-
-/* A round sticker: the photo is cut to its circle (the corners of the pavement go) */
-.archive__piece.is-round {
-  clip-path: ellipse(50% 50% at 50% 50%);
-}
-
-/* While it is held it goes over the text, then it goes back under it */
-.archive__piece.is-dragging {
-  cursor: grabbing;
-  z-index: 4;
-}
-
-/* The text lets the pointer through, so a picture under it can be taken */
-.home__title,
-.home__tagline {
-  pointer-events: none;
-}
-
 /* The name and the sentence have no fade-in of js/appear.js for now: they are there as soon as the page opens */
 .home__letter.appear,
 .home__tagline.appear {

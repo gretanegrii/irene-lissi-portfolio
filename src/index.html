@@ -84,13 +84,6 @@
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/home.css">
-  <script>
-    /* On the first visit the name waits for the pictures (js/home-archive.js). Never for more than 2 seconds. */
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !localStorage.getItem("irene-home-archive-seen")) {
-      document.documentElement.classList.add("archive-wait");
-      setTimeout(function () { document.documentElement.classList.remove("archive-wait"); }, 2000);
-    }
-  </script>
 </head>
 <body>
   <nav class="nav" aria-label="Main navigation">
@@ -105,7 +98,6 @@
   </nav>
 
   <main class="home">
-    <div class="home__archive" aria-hidden="true"></div>
     <h1 class="home__title" aria-label="Irene Lissi">
       <span class="home__row" aria-hidden="true"><span class="home__letter">I</span><span class="home__letter home__letter--r"><svg class="home__r" viewBox="0 0 115 140" aria-hidden="true"><path fill="currentColor" d="M0 0H30V140H0ZM15 0H70A46 46 0 0 1 70 92H15V64H70A18 18 0 0 0 70 28H15ZM44 80H81L115 140H78Z"/><circle class="home__pupil" cx="58" cy="46" r="11" fill="currentColor"/></svg></span><span class="home__letter">E</span><span class="home__letter">N</span><span class="home__letter">E</span></span>
       <span class="home__row" aria-hidden="true"><span class="home__letter">L</span><span class="home__letter">I</span><span class="home__letter">S</span><span class="home__letter">S</span><span class="home__letter">I</span></span>
@@ -113,7 +105,6 @@
     <p class="home__tagline">Hey! :) Sono Irene Lissi,<br class="home__break"> una junior art director.</p>
   </main>
 
-  <script src="js/home-archive.js" defer></script>
   <script src="js/home.js" defer></script>
   <footer class="site-footer">
     <p>Irene Lissi © 2026</p>
