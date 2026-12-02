@@ -98,17 +98,23 @@
       time = REST_TIME;
       restCount += 1;
     }
-    end = Math.max(end, delay + time);
+    // each piece has its own speed (three rhythms), so they do not arrive in lockstep
+    const dur = time + (i % 3) * 120;
+    end = Math.max(end, delay + dur);
 
-    // it starts gathered toward the centre (a quarter of the way to the centre, smaller) and opens out to its place
-    const toCentreX = ((50 - p.x) / 100) * window.innerWidth * 0.25;
-    const toCentreY = ((50 - p.y) / 100) * window.innerHeight * 0.25;
+    // it flies in from its side of the screen (the further out it sits, the further it starts),
+    // turns on the way, overshoots a hair and settles into its place
+    const outX = ((p.x - 50) / 50) * window.innerWidth * 0.6;
+    const outY = ((p.y - 50) / 50) * window.innerHeight * 0.6;
+    const spin = (i % 2 === 0 ? 1 : -1) * (14 + (i % 3) * 5);
+    const near = `translate(-50%, -50%) translate(${(outX * 0.1).toFixed(1)}px, ${(outY * 0.1).toFixed(1)}px) rotate(${(p.r + spin * 0.15).toFixed(1)}deg) scale(1.02)`;
     el.animate(
       [
-        { transform: `translate(-50%, -50%) translate(${toCentreX.toFixed(1)}px, ${toCentreY.toFixed(1)}px) rotate(${p.r}deg) scale(0.85)`, opacity: 0 },
+        { transform: `translate(-50%, -50%) translate(${outX.toFixed(1)}px, ${outY.toFixed(1)}px) rotate(${(p.r + spin).toFixed(1)}deg) scale(0.9)`, opacity: 0 },
+        { transform: near, opacity: 1, offset: 0.75 },
         { transform: rest, opacity: 1 },
       ],
-      { duration: time, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+      { duration: dur, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" },
     );
   });
 
