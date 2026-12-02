@@ -84,6 +84,13 @@
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/home.css">
+  <script>
+    /* On the first visit the name waits for the pictures (js/home-archive.js). Never for more than 7 seconds. */
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !localStorage.getItem("irene-home-archive-seen")) {
+      document.documentElement.classList.add("archive-wait");
+      setTimeout(function () { document.documentElement.classList.remove("archive-wait"); }, 7000);
+    }
+  </script>
 </head>
 <body>
   <nav class="nav" aria-label="Main navigation">

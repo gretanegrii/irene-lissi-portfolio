@@ -11,44 +11,38 @@
 
   // src is the path from src/index.html. Reblend: the cover of the book. The others are placeholders (the cutouts of the trail).
   const PIECES_DESKTOP = [
-    { src: "../assets/img/works/1-reblend/book-cover.png", x: 16, y: 20, w: 12, r: -6 },
-    { src: "../assets/img/works/13-life-leaf/leaf-cover.png", x: 84, y: 16, w: 7, r: 6 },
-    { src: "../assets/img/home-trail/trail-7.png", x: 50, y: 10, w: 6, r: 2 },
-    { src: "../assets/img/works/4-nca/shot-7.jpg", x: 34, y: 18, w: 12, r: -2 },
-    { src: "../assets/img/works/10-quieta-distanza/cover-artwork.jpg", x: 76, y: 30, w: 13, r: 2 },
-    { src: "../assets/img/works/1-reblend/bottle-4.png", x: 90, y: 52, w: 6, r: 4 },
-    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup-back.png", x: 10, y: 48, w: 13, r: -3 },
-    { src: "../assets/img/works/13-life-leaf/spread-red-leaf.png", x: 26, y: 70, w: 15, r: -4 },
-    { src: "../assets/img/works/9-interview/spread-1.webp", x: 58, y: 76, w: 18, r: -3 },
-    { src: "../assets/img/works/4-nca/mockup-led.jpg", x: 74, y: 64, w: 14, r: 2 },
-    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup.png", x: 88, y: 84, w: 14, r: -4 },
-    { src: "../assets/img/works/12-dualita/adults-spread.png", x: 40, y: 90, w: 12, r: 2 },
-    { src: "../assets/img/works/1-reblend/bottle-1.png", x: 8, y: 80, w: 6, r: -4 },
-    { src: "../assets/img/works/2-logopedista/card-front.png", x: 20, y: 88, w: 10, r: -4, glow: true },
+    { src: "../assets/img/works/9-interview/spread-1.webp", x: 64, y: 40, w: 20, r: -2, p1: true },
+    { src: "../assets/img/works/1-reblend/book-cover.png", x: 18, y: 26, w: 14, r: -3, p1: true },
+    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup.png", x: 86, y: 78, w: 14, r: -3, p1: true },
+    { src: "../assets/img/works/10-quieta-distanza/cover-artwork.jpg", x: 84, y: 26, w: 11, r: 2, p1: true },
+    { src: "../assets/img/works/13-life-leaf/spread-red-leaf.png", x: 26, y: 72, w: 11, r: -2 },
+    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup-back.png", x: 10, y: 50, w: 11, r: -2 },
+    { src: "../assets/img/works/4-nca/mockup-led.jpg", x: 60, y: 84, w: 9, r: 2 },
+    { src: "../assets/img/works/12-dualita/adults-spread.png", x: 44, y: 30, w: 8, r: 1 },
+    { src: "../assets/img/works/4-nca/shot-7.jpg", x: 30, y: 14, w: 8, r: -2 },
+    { src: "../assets/img/works/13-life-leaf/leaf-cover.png", x: 90, y: 12, w: 6, r: 3 },
+    { src: "../assets/img/home-trail/trail-7.png", x: 52, y: 8, w: 5, r: -2 },
+    { src: "../assets/img/works/1-reblend/bottle-4.png", x: 94, y: 50, w: 5, r: 3 },
+    { src: "../assets/img/works/1-reblend/bottle-1.png", x: 6, y: 82, w: 5, r: -3 },
+    { src: "../assets/img/works/2-logopedista/card-front.png", x: 22, y: 88, w: 8, r: -2, glow: true },
   ];
 
   const PIECES_MOBILE = [
-    { src: "../assets/img/works/1-reblend/book-cover.png", x: 26, y: 16, w: 36, r: -6 },
-    { src: "../assets/img/works/10-quieta-distanza/cover-artwork.jpg", x: 66, y: 34, w: 44, r: 2 },
-    { src: "../assets/img/works/9-interview/spread-1.webp", x: 30, y: 52, w: 40, r: -3 },
-    { src: "../assets/img/works/4-nca/shot-7.jpg", x: 14, y: 36, w: 22, r: -2 },
-    { src: "../assets/img/works/13-life-leaf/leaf-cover.png", x: 88, y: 14, w: 18, r: 6 },
-    { src: "../assets/img/works/1-reblend/bottle-4.png", x: 90, y: 46, w: 14, r: 5 },
-    { src: "../assets/img/works/1-reblend/bottle-1.png", x: 14, y: 76, w: 16, r: -4 },
-    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup-back.png", x: 30, y: 74, w: 34, r: -3 },
-    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup.png", x: 50, y: 92, w: 40, r: -4 },
-    { src: "../assets/img/works/4-nca/mockup-led.jpg", x: 80, y: 28, w: 20, r: 2 },
-    { src: "../assets/img/works/12-dualita/adults-spread.png", x: 70, y: 64, w: 26, r: 2 },
-    { src: "../assets/img/works/13-life-leaf/spread-red-leaf.png", x: 22, y: 96, w: 28, r: -4 },
+    { src: "../assets/img/works/9-interview/spread-1.webp", x: 50, y: 44, w: 46, r: -2, p1: true },
+    { src: "../assets/img/works/1-reblend/book-cover.png", x: 24, y: 16, w: 30, r: -3, p1: true },
+    { src: "../assets/img/works/10-quieta-distanza/vinyl-mockup.png", x: 22, y: 76, w: 36, r: -3, p1: true },
+    { src: "../assets/img/works/10-quieta-distanza/cover-artwork.jpg", x: 76, y: 36, w: 26, r: 2, p1: true },
+    { src: "../assets/img/works/13-life-leaf/spread-red-leaf.png", x: 76, y: 64, w: 22, r: -2 },
+    { src: "../assets/img/works/4-nca/shot-7.jpg", x: 18, y: 44, w: 16, r: -2 },
+    { src: "../assets/img/works/12-dualita/adults-spread.png", x: 80, y: 94, w: 16, r: 1 },
+    { src: "../assets/img/works/13-life-leaf/leaf-cover.png", x: 86, y: 14, w: 12, r: 3 },
+    { src: "../assets/img/works/1-reblend/bottle-4.png", x: 88, y: 54, w: 9, r: 3 },
+    { src: "../assets/img/works/1-reblend/bottle-1.png", x: 12, y: 94, w: 9, r: -3 },
   ];
 
   const pieces = window.matchMedia("(max-width: 767px)").matches ? PIECES_MOBILE : PIECES_DESKTOP;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const FIRST_VISIT_KEY = "irene-home-archive-seen";
-  const SIDE = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] };
-  const ENTRY_EVERY = 520; // ms between two pieces on the first visit
-  const ENTRY_TIME = 1000; // ms one piece takes to come in
-
   let firstVisit = false;
   try {
     firstVisit = !localStorage.getItem(FIRST_VISIT_KEY);
@@ -58,8 +52,26 @@
   }
   const animate = firstVisit && !reducedMotion;
 
+  // Three moments: 1) the most characteristic pieces come in, 2) the rest of the collage completes,
+  // 3) the name emerges and the composition settles. The name is the focus, never competing with the pictures.
+  const FIRST_AT = 0; // ms: the first four start at once, one after the other
+  const FIRST_EVERY = 160;
+  const FIRST_TIME = 800;
+  const REST_AT = 700; // ms: the rest of the collage starts after the first moment
+  const REST_EVERY = 45;
+  const REST_TIME = 700;
+  const NAME_GAP = 120; // ms after the last piece, then the name appears
+
+  const revealName = () => html.classList.remove("archive-wait");
+
+  if (!animate) {
+    revealName();
+  }
+
   // The sides the pieces come in from, in turn (they do not all come from the same place)
-  const sides = ["l", "t", "r", "b"];
+  let firstCount = 0;
+  let restCount = 0;
+  let end = 0;
 
   pieces.forEach((p, i) => {
     const el = document.createElement("img");
@@ -78,18 +90,34 @@
 
     if (!animate) return;
 
-    // The first visit: it comes in from the edge, one after the other
-    const [dx, dy] = SIDE[sides[i % sides.length]];
-    const d = Math.max(window.innerWidth, window.innerHeight) * 0.8;
+    // which moment it belongs to, and when it starts
+    let delay;
+    let time;
+    if (p.p1) {
+      delay = FIRST_AT + firstCount * FIRST_EVERY;
+      time = FIRST_TIME;
+      firstCount += 1;
+    } else {
+      delay = REST_AT + restCount * REST_EVERY;
+      time = REST_TIME;
+      restCount += 1;
+    }
+    end = Math.max(end, delay + time);
+
+    // it starts gathered toward the centre (a quarter of the way to the centre, smaller) and opens out to its place
+    const toCentreX = ((50 - p.x) / 100) * window.innerWidth * 0.25;
+    const toCentreY = ((50 - p.y) / 100) * window.innerHeight * 0.25;
     el.animate(
       [
-        { transform: `translate(-50%, -50%) translate(${dx * d}px, ${dy * d}px) rotate(${p.r + 20}deg)`, opacity: 0 },
-        { opacity: 1, offset: 0.2 },
+        { transform: `translate(-50%, -50%) translate(${toCentreX.toFixed(1)}px, ${toCentreY.toFixed(1)}px) rotate(${p.r}deg) scale(0.85)`, opacity: 0 },
         { transform: rest, opacity: 1 },
       ],
-      { duration: ENTRY_TIME, delay: i * ENTRY_EVERY, easing: "cubic-bezier(0.16, 0.84, 0.24, 1)", fill: "backwards" },
+      { duration: time, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
     );
   });
+
+  // the name comes last, when the collage has settled
+  if (animate) setTimeout(revealName, end + NAME_GAP);
 
   // --- Dragging: with the mouse or the finger. It stays where you leave it (in % of the screen) ---
   function makeDraggable(el) {

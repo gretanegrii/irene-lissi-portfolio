@@ -150,6 +150,17 @@ body {
   }
 }
 
+/* The name waits for the pictures on the first visit (js/home-archive.js), then it comes in softly */
+.archive-wait .home__title,
+.archive-wait .home__tagline {
+  opacity: 0;
+}
+
+.home__title,
+.home__tagline {
+  transition: opacity 1s ease;
+}
+
 /* The archive (js/home-archive.js): the pictures lie under the name and the sentence, and can be dragged over the whole page */
 .home__archive {
   position: fixed;
