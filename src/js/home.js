@@ -38,27 +38,10 @@ const LETTERS = [...document.querySelectorAll(".home__letter")];
 const EVERY = 1400; // ms between one change and the next
 const STAYS = 1100; // ms a letter stays an asterisk
 
-const AFTER_INTRO = 600; // ms between the moment the name is there and the start of the changes (the first one comes EVERY ms after that)
-
-// The changes start a little after the name has appeared: when the page opens the name is built by the asterisks (js/home-intro.js,
-// the class "has-intro" is on <html> until it is done), and the letters must not change before that
-function whenTheNameIsThere(start) {
-  const html = document.documentElement;
-  if (!html.classList.contains("has-intro")) {
-    setTimeout(start, AFTER_INTRO);
-    return;
-  }
-  const watcher = new MutationObserver(() => {
-    if (!html.classList.contains("has-intro")) {
-      watcher.disconnect();
-      setTimeout(start, AFTER_INTRO);
-    }
-  });
-  watcher.observe(html, { attributes: true, attributeFilter: ["class"] });
-}
+const AFTER_INTRO = 600; // ms after the page opens before the first change (the first one comes EVERY ms after that)
 
 if (!reducedMotion.matches && LETTERS.length) {
-  whenTheNameIsThere(() => {
+  setTimeout(() => {
     let previous = -1;
 
     setInterval(() => {
@@ -82,5 +65,5 @@ if (!reducedMotion.matches && LETTERS.length) {
         letter.classList.remove("is-star");
       }, STAYS);
     }, EVERY);
-  });
+  }, AFTER_INTRO);
 }

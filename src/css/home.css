@@ -150,29 +150,45 @@ body {
   }
 }
 
-/* When the page opens (js/home-intro.js): the name and the sentence are hidden, the asterisks write the name, then they appear.
-   The class "has-intro" is set on <html> in the head of the page, and taken away at the end (or after 9 seconds, whatever happens). */
-.has-intro .home__title,
-.has-intro .home__tagline {
-  opacity: 0;
-}
-
-.has-intro.intro-reveal .home__tagline {
-  opacity: 1;
-  transition: opacity 0.9s ease;
-}
-
-/* The asterisks that write the name: on the whole screen, above the name, under the navbar, never in the way of the mouse */
-.home__intro-canvas {
+/* The archive (js/home-archive.js): the pictures lie under the name and the sentence, and can be dragged over the whole page */
+.home__archive {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
+  z-index: 1;
+  overflow: hidden;
   pointer-events: none;
 }
 
-/* The name and the sentence have their own entrance here (above): not the fade-in of js/appear.js, that would show them too early */
+.archive__piece {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform, opacity;
+}
+
+/* A round sticker: the photo is cut to its circle (the corners of the pavement go) */
+.archive__piece.is-round {
+  clip-path: ellipse(50% 50% at 50% 50%);
+}
+
+/* While it is held it goes over the text, then it goes back under it */
+.archive__piece.is-dragging {
+  cursor: grabbing;
+  z-index: 4;
+}
+
+/* The text lets the pointer through, so a picture under it can be taken */
+.home__title,
+.home__tagline {
+  pointer-events: none;
+}
+
+/* The name and the sentence have no fade-in of js/appear.js for now: they are there as soon as the page opens */
 .home__letter.appear,
 .home__tagline.appear {
   animation: none;
