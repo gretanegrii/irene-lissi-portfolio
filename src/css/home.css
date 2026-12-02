@@ -150,6 +150,42 @@ body {
   }
 }
 
+/* The collage (js/home-collage.js): cut-out pictures around the name. They lie under the name and never take the pointer */
+.home__collage {
+  position: absolute;
+  inset: 0;
+  bottom: var(--footer-h); /* the pictures stop above the footer line, also when they are dragged */
+  z-index: 1; /* under the name... */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ...unless a picture is being held: then the whole layer goes over the name */
+.home__collage.is-dragging {
+  z-index: 3;
+}
+
+.collage__piece {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  pointer-events: auto; /* the pictures take the pointer: they can be grabbed and moved */
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.collage__piece.is-dragging {
+  cursor: grabbing;
+}
+
+/* The name lets the pointer through, so a picture under it can be taken */
+.home__title,
+.home__tagline {
+  pointer-events: none;
+}
+
 /* The name and the sentence have no fade-in of js/appear.js for now: they are there as soon as the page opens */
 .home__letter.appear,
 .home__tagline.appear {
