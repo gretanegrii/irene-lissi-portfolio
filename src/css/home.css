@@ -37,6 +37,14 @@ body {
   pointer-events: none;
 }
 
+/* On the devices without a cursor (phone, tablet) the trail goes by itself: there it passes under the name and the sentence.
+   (The same check as js/trail.js: no "hover + fine pointer" = no cursor) */
+@media (hover: none), (pointer: coarse), (pointer: none) {
+  .home__trail {
+    z-index: 1;
+  }
+}
+
 .home__trail-img {
   position: absolute;
   top: 0;
