@@ -85,10 +85,10 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/home.css">
   <script>
-    /* On the first visit the name waits for the pictures (js/home-archive.js). Never for more than 7 seconds. */
+    /* On the first visit the name waits for the pictures (js/home-archive.js). Never for more than 2 seconds. */
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !localStorage.getItem("irene-home-archive-seen")) {
       document.documentElement.classList.add("archive-wait");
-      setTimeout(function () { document.documentElement.classList.remove("archive-wait"); }, 7000);
+      setTimeout(function () { document.documentElement.classList.remove("archive-wait"); }, 2000);
     }
   </script>
 </head>
