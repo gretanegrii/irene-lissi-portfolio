@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://irene-lissi.vercel.app/src/index.html</loc><priority>1.0</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/work.html</loc><priority>0.8</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/about.html</loc><priority>0.8</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/contact.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/reblend.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/logopedista.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/studio.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/staedtler.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/interview.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/quieta-distanza.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/dualita.html</loc><priority>0.6</priority></url>
+  <url><loc>https://irene-lissi.vercel.app/src/projects/life-leaf.html</loc><priority>0.6</priority></url>
+</urlset>
