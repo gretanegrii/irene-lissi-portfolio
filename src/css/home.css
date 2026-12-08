@@ -1,5 +1,5 @@
 /* Home page: like madeinhaus.com, a huge name in the middle, in capitals, on two lines.
-   Every now and then a letter turns into the asterisk of the logo, and then comes back (home.js).
+   Around it, a sphere of pictures of the works that turns slowly (home-sphere.js).
    The color of the page changes every few seconds (home.js). */
 
 *,
@@ -28,33 +28,44 @@ body {
   min-height: 100vh;
 }
 
-/* The pictures that follow the cursor (js/trail.js): above the name and the sentence, under the navbar, never in the way of the mouse */
-.home__trail {
-  position: fixed;
+/* The sphere of the works (js/home-sphere.js): it fills the screen, under the navbar.
+   The pictures are placed by the script (position, size and depth).
+   The name is INSIDE the sphere, like in a bubble: the pictures at the back pass behind it, the ones in front over it.
+   For that the sphere has no z-index of its own (and is absolute, not fixed): so its pictures (z-index 0-200,
+   from the back to the front) and the name (z-index 100, the middle) are stacked together */
+.home__sphere {
+  position: absolute;
   inset: 0;
-  z-index: 3;
   overflow: hidden;
-  pointer-events: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* On the devices without a cursor (phone, tablet) the trail goes by itself: there it passes under the name and the sentence.
-   (The same check as js/trail.js: no "hover + fine pointer" = no cursor) */
-@media (hover: none), (pointer: coarse), (pointer: none) {
-  .home__trail {
-    z-index: 1;
-  }
+.home__sphere.is-dragging {
+  cursor: grabbing;
 }
 
-.home__trail-img {
+.home__tile {
   position: absolute;
   top: 0;
   left: 0;
+  display: block;
+  height: auto; /* square: the width is set by home-sphere.js, the height follows it */
+  aspect-ratio: 1;
   max-width: none;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-user-drag: none;
+  object-fit: cover;
+  transform-origin: center;
   will-change: transform, opacity;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* The name and the sentence let the drag and the clicks go through to the sphere */
+.home__title,
+.home__tagline {
+  pointer-events: none;
 }
 
 /* The page does not scroll on the home */
@@ -65,7 +76,7 @@ body {
 
 .home__title {
   position: relative;
-  z-index: 2; /* under the pictures of the trail */
+  z-index: 100; /* in the middle of the sphere: see .home__sphere */
   margin: 0;
   /* Fluid size: 16vw on a big screen; below 1024px it grows slowly to 24vw at 390px, with no jump
      (a straight line between the two: 50.4px + 11.07vw), so the name fills the phone */
@@ -99,36 +110,9 @@ body {
   overflow: visible;
 }
 
-/* A letter that has turned into the asterisk: the letter is hidden, the asterisk takes its place */
-.home__letter.is-star {
-  color: transparent;
-}
-
-.home__star {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.85em;
-  height: auto;
-  transform: translate(-50%, -50%);
-  animation: star-jump 0.7s linear infinite; /* same jump as the asterisk of the logo */
-}
-
-@keyframes star-jump {
-  0%,
-  49.99% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-
-  50%,
-  100% {
-    transform: translate(-50%, -50%) rotate(24deg);
-  }
-}
-
 /* The sentence of the first version, small, at the bottom */
 .home__tagline {
-  z-index: 2;
+  z-index: 300; /* always over the pictures of the sphere */
   position: fixed;
   bottom: calc(var(--footer-h) + calc(1.4 * var(--u))); /* above the footer, whatever its height is */
   left: 0;
@@ -150,12 +134,6 @@ body {
     display: inline;
   }
 
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home__star {
-    animation: none;
-  }
 }
 
 /* The name and the sentence have no fade-in of js/appear.js for now: they are there as soon as the page opens */
