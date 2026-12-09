@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Su di me — Irene Lissi | Junior Art Director</title>
-  <meta name="description" content="Irene Lissi, junior art director con formazione in graphic design: studi a Pavia, poi NABA Milano in Graphic Design &amp; Art Direction con il massimo dei voti. Esperienze, competenze e software.">
+  <title>Su di me — Irene Lissi | Art Director Junior</title>
+  <meta name="description" content="Irene Lissi, art director junior con formazione in graphic design: studi a Pavia, poi NABA Milano in Graphic Design &amp; Art Direction con il massimo dei voti. Esperienze, competenze e software.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Irene Lissi">
   <link rel="canonical" href="https://irene-lissi.vercel.app/src/about.html">
   <meta property="og:site_name" content="Irene Lissi">
   <meta property="og:locale" content="it_IT">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Su di me — Irene Lissi | Junior Art Director">
-  <meta property="og:description" content="Irene Lissi, junior art director con formazione in graphic design: studi a Pavia, poi NABA Milano in Graphic Design &amp; Art Direction con il massimo dei voti. Esperienze, competenze e software.">
+  <meta property="og:title" content="Su di me — Irene Lissi | Art Director Junior">
+  <meta property="og:description" content="Irene Lissi, art director junior con formazione in graphic design: studi a Pavia, poi NABA Milano in Graphic Design &amp; Art Direction con il massimo dei voti. Esperienze, competenze e software.">
   <meta property="og:url" content="https://irene-lissi.vercel.app/src/about.html">
   <meta property="og:image" content="https://irene-lissi.vercel.app/assets/img/favicon/icon-512.png">
   <meta property="og:image:type" content="image/png">
@@ -20,8 +20,8 @@
   <meta property="og:image:height" content="512">
   <meta property="og:image:alt" content="Il logo di Irene Lissi: IL bianco su sfondo nero">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Su di me — Irene Lissi | Junior Art Director">
-  <meta name="twitter:description" content="Irene Lissi, junior art director con formazione in graphic design: studi a Pavia, poi NABA Milano in Graphic Design &amp; Art Direction con il massimo dei voti. Esperienze, competenze e software.">
+  <meta name="twitter:title" content="Su di me — Irene Lissi | Art Director Junior">
+  <meta name="twitter:description" content="Irene Lissi, art director junior con formazione in graphic design: studi a Pavia, poi NABA Milano in Graphic Design &amp; Art Direction con il massimo dei voti. Esperienze, competenze e software.">
   <meta name="twitter:image" content="https://irene-lissi.vercel.app/assets/img/favicon/icon-512.png">
   <script type="application/ld+json">
 {
@@ -31,8 +31,8 @@
       "@type": "Person",
       "@id": "https://irene-lissi.vercel.app/#person",
       "name": "Irene Lissi",
-      "jobTitle": "Junior Art Director",
-      "description": "Junior art director e graphic designer.",
+      "jobTitle": "Art Director Junior",
+      "description": "Art director junior e graphic designer.",
       "url": "https://irene-lissi.vercel.app/src/index.html",
       "image": "https://irene-lissi.vercel.app/assets/img/favicon/icon-512.png",
       "alumniOf": [
@@ -65,7 +65,7 @@
     {
       "@type": "ProfilePage",
       "url": "https://irene-lissi.vercel.app/src/about.html",
-      "name": "Su di me — Irene Lissi | Junior Art Director",
+      "name": "Su di me — Irene Lissi | Art Director Junior",
       "mainEntity": {
         "@id": "https://irene-lissi.vercel.app/#person"
       }
@@ -98,8 +98,15 @@
   <main class="about">
     <!-- The photo of Irene, stuck on the page where there is no text (the right side, next to the short lines), a little turned; when you
          scroll, each one moves at its own speed, a little like on anacuna.com/about (js/parallax.js; data-factor = how much, on a big screen / tablet / phone) -->
-    <img class="about__photo about__photo--1" data-factor="0.5" data-factor-md="0.4" data-factor-sm="0.3" src="../assets/img/about-photo.png" width="686" height="760" alt="Irene Lissi da bambina, con gli occhiali rosa, accanto a un monitor con un disegno colorato">
-    <img class="about__photo about__photo--2" data-factor="0.3" data-factor-md="0.25" data-factor-sm="0.2" src="../assets/img/about-photo-graduation-polaroid.png" width="686" height="760" alt="Irene Lissi il giorno della laurea, con la corona d’alloro, la sciarpa verde acqua e un mazzo di fiori, in una Polaroid." draggable="false">
+    <!-- "trascinami" is a picture of its own on top of the polaroid, so on a small screen it can stay bigger than the photo would make it -->
+    <div class="about__photo about__photo--1" data-factor="0.5" data-factor-md="0.4" data-factor-sm="0.3">
+      <img class="about__photo-img" src="../assets/img/about-photo.png" width="686" height="760" alt="Irene Lissi da bambina, con gli occhiali rosa, accanto a un monitor con un disegno colorato" draggable="false">
+      <img class="about__photo-label" src="../assets/img/about-drag-me.png" width="244" height="48" alt="" draggable="false">
+    </div>
+    <div class="about__photo about__photo--2" data-factor="0.3" data-factor-md="0.25" data-factor-sm="0.2">
+      <img class="about__photo-img" src="../assets/img/about-photo-graduation-polaroid.png" width="686" height="760" alt="Irene Lissi il giorno della laurea, con la corona d’alloro, la sciarpa verde acqua e un mazzo di fiori, in una Polaroid." draggable="false">
+      <img class="about__photo-label" src="../assets/img/about-drag-me.png" width="244" height="48" alt="" draggable="false">
+    </div>
     <h1 class="about__statement">Sono Irene Lissi! Mi sono innamorata della grafica da bambina, alle medie sapevo già che sarebbe stata la mia strada.</h1>
 
     <div class="about__text">
@@ -120,9 +127,9 @@
     <section class="about__block" aria-labelledby="education-title">
       <h2 class="about__label" id="education-title">Istruzione</h2>
       <ul class="about__list">
-        <li class="about__row"><span>2017 - 2022</span><span>IIS Luigi Cossa, Pavia</span><span>Grafica Pubblicitaria</span></li>
-        <li class="about__row"><span>2022 - 2026</span><span>NABA - Nuova Accademia di Belle Arti, Milano</span><span>Graphic Design &amp; Art Direction</span></li>
         <li class="about__row"><span>2026</span><span class="about__wide">Corso di Prompt Design &amp; Intelligenza Artificiale Generativa</span></li>
+        <li class="about__row"><span>2022 - 2026</span><span>NABA - Nuova Accademia di Belle Arti, Milano</span><span>Graphic Design &amp; Art Direction</span></li>
+        <li class="about__row"><span>2017 - 2022</span><span>IIS Luigi Cossa, Pavia</span><span>Grafica Pubblicitaria</span></li>
       </ul>
     </section>
 

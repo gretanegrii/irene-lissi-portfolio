@@ -21,7 +21,7 @@
     ["08-anti-violence.jpg", "Anti-Violence Campaign"],
     ["09-interview.jpg", "Interview"],
     ["10-quieta-distanza.jpg", "Quieta Distanza"],
-    ["11-karibujua.png", "Karibujua"],
+    ["11-karibujua.jpg", "Karibujua"],
     ["12-dualita.jpg", "Dualità"],
     ["13-life-leaf.jpg", "Life/Leaf"],
   ];
