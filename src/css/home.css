@@ -47,6 +47,39 @@ body {
   cursor: grabbing;
 }
 
+/* Over a picture: it is a link to the work */
+.home__sphere.is-over-tile {
+  cursor: pointer;
+}
+
+/* The name of the work under the mouse: a black pill (like the pills of the navbar when the mouse is over them,
+   but smaller) just below and to the right of the cursor. home-sphere.js moves it with the cursor. */
+.home__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 400; /* over the pictures (0-200), the name (100) and the sentence (300) */
+  margin: 18px 0 0 18px; /* away from the tip of the cursor */
+  padding: calc(0.6 * var(--n-pad-t)) calc(0.6 * var(--n-pad-x)) calc(0.6 * var(--n-pad-b));
+  border-radius: var(--n-radius);
+  background: #000;
+  color: var(--page-bg, #fff);
+  font-size: max(13px, calc(0.6 * var(--n-font)));
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    color 0.8s ease-in-out; /* the color of the page changes slowly: the text follows it */
+}
+
+.home__label.is-visible {
+  opacity: 1;
+}
+
 .home__tile {
   position: absolute;
   top: 0;
