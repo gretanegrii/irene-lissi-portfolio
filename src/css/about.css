@@ -198,8 +198,12 @@ body {
   grid-column: 3 / span 2;
 }
 
+/* A whole sentence (the interests): in normal case, because long text in capitals is hard to read, with a little more
+   space between the lines */
 .about__full {
   grid-column: 1 / span 3;
+  text-transform: none;
+  line-height: 1.3;
 }
 
 /* Space between one list and the next */
