@@ -195,19 +195,7 @@ h1 {
   display: contents;
 }
 
-.case__image {
-  grid-column: 3 / 5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: var(--c-s347) 0 var(--c-s694);
-  aspect-ratio: 16 / 10;
-  border: 1px solid #000;
-  font-size: var(--small-size);
-  text-transform: uppercase;
-}
-
-/* A real image: same place as the placeholder, as wide as the text column */
+/* A picture in the middle columns, as wide as the text column */
 .case__photo {
   grid-column: 3 / 5;
   display: block;
@@ -320,31 +308,6 @@ h1 {
 
 .case__video--spaced {
   margin-bottom: var(--c-s694);
-}
-
-/* Under it, the three phases: a frame each, with its caption under it */
-.case__phases {
-  grid-column: 3 / 5;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: calc(1.4 * var(--u));
-  margin: var(--c-s26) 0 var(--c-s694);
-}
-
-.case__phase {
-  margin: 0;
-}
-
-.case__phase .case__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-
-.case__phase .case__caption.case__caption--below {
-  grid-column: auto;
-  margin: calc(1 * var(--u)) 0 0;
 }
 
 /* The pill that follows the mouse over the pictures: white, with an arrow to the left and one to the right */
@@ -769,11 +732,6 @@ h1 {
   margin: 0;
 }
 
-/* Three or more pictures side by side, on the whole width of the page (the three vertical posters of the launch) */
-.case__pair--wide {
-  grid-column: 1 / -1;
-}
-
 @media (max-width: 679px) {
   .case__pair {
     display: block;
@@ -1159,50 +1117,6 @@ html.lightbox-open {
   .case__caption.case__caption--middle {
     align-self: center;
     margin: var(--c-s26) 0 calc(var(--c-s694) + calc(2.4 * var(--u)));
-  }
-}
-
-/* The construction of the card of the logopedista (js/card-build.js animates it): the paper and, on top of it, the layers of the print.
-   Each layer is the scan of the card where only one color is left, white elsewhere: with "multiply" the white disappears and the
-   paper shows through. Without the script it is the finished card. */
-.case__card {
-  position: relative;
-  flex: var(--r, 1.776) 1 0%;
-  min-width: 0;
-  aspect-ratio: 707 / 398; /* the proportions of the card in the final picture */
-  isolation: isolate;
-  filter: drop-shadow(0 calc(0.3 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, 0.28));
-}
-
-.case__card-layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  mix-blend-mode: multiply;
-  user-select: none;
-  -webkit-user-select: none;
-  pointer-events: none;
-}
-
-.case__card-paper,
-.case__card-final {
-  mix-blend-mode: normal;
-}
-
-/* The back: the same proportions as its final picture */
-.case__card--back {
-  aspect-ratio: 754 / 425;
-}
-
-@media (max-width: 679px) {
-  .case__card {
-    width: 100%;
-  }
-
-  .case__card + .case__card {
-    margin-top: var(--c-s26);
   }
 }
 
