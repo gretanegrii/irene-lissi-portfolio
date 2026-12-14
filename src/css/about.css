@@ -264,16 +264,23 @@ body {
   pointer-events: none; /* the box (.about__photo) is what you grab */
 }
 
-/* "trascinami", in the white strip at the bottom of the polaroid. On a big screen it is as big as it was written on the
-   polaroid (35.6% of its width); on a small screen it does not go under 80px, so it stays readable when the photo gets small
-   (but never wider than 84% of the photo, so it stays inside the white strip). */
+/* "trascinami", in the white strip at the bottom of the polaroid: real text in the site font. Its size follows the width
+   of the polaroid (cqi = 1% of the box below), but it never goes under 14px, so it stays readable when the photo gets small. */
+.about__photo {
+  container-type: inline-size;
+}
+
 .about__photo-label {
   position: absolute;
   left: 50%;
   top: 90.7%; /* the middle of the white strip */
-  width: clamp(35.6%, 80px, 84%);
-  height: auto;
   translate: -50% -50%;
+  font-family: var(--font-main);
+  font-size: max(14px, 6.5cqi);
+  font-weight: 500;
+  line-height: 1;
+  color: #484848;
+  white-space: nowrap;
   pointer-events: none;
 }
 
