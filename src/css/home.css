@@ -1,5 +1,5 @@
 /* Home page: like madeinhaus.com, a huge name in the middle, in capitals, on two lines.
-   Around it, pictures of the works appear and fade away by themselves (home-pop.js).
+   Around it, pictures of the works lie on an endless canvas that moves with the mouse (home-canvas.js).
    The color of the page changes every few seconds (home.js). */
 
 *,
@@ -17,9 +17,13 @@ body {
   transition: background-color 0.8s ease-in-out;
 }
 
-/* The pills of the navbar do not have a color of their own here: they show the one of the page */
+/* The pills of the navbar have the color of the page (it changes with it), so the pictures of the canvas
+   that pass under them do not show through */
 .nav__link {
-  background: transparent;
+  background: var(--page-bg);
+  transition:
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.8s ease-in-out; /* the hover of nav.css, plus the color of the page that changes slowly */
 }
 
 .home {
@@ -28,20 +32,21 @@ body {
   min-height: 100vh;
 }
 
-/* The pictures of the works (js/home-pop.js): they appear by themselves in random places, stay a few seconds,
-   drift slowly and fade away (like affinity.studio). The box fills the screen, under the navbar.
+/* The canvas of the works (js/home-canvas.js): the pictures lie on an endless canvas that moves with the mouse
+   (like affinity.studio). The box fills the screen, under the navbar.
    It has no z-index of its own (and is absolute, not fixed): so the pictures (z-index 50) stay
    under the name (100) and the sentence (300) */
-.home__pop {
+.home__canvas {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
 /* The name of the work under the mouse: a black pill (like the pills of the navbar when the mouse is over them,
-   but smaller) just below and to the right of the cursor. home-pop.js moves it with the cursor. */
+   but smaller) just below and to the right of the cursor. home-canvas.js moves it with the cursor. */
 .home__label {
   position: absolute;
   top: 0;
@@ -68,21 +73,23 @@ body {
   opacity: 1;
 }
 
-/* One picture: its place and size are set by home-pop.js (left, top, width).
-   It appears (fades in, grows a little), slides by --dx --dy, and fades away; then the script removes it */
+/* One picture: its size and its place are set by home-canvas.js (width, transform).
+   The pictures fade in when the page opens */
 .home__pic {
   position: absolute;
+  top: 0;
+  left: 0;
   z-index: 50;
   display: block;
   aspect-ratio: 1;
-  animation: home-pop var(--life, 5000ms) linear forwards;
-  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: transform;
   -webkit-user-drag: none;
 }
 
-/* With the mouse over it, the picture waits: it can be clicked */
-.home__pic:hover {
-  animation-play-state: paused;
+.home__canvas.is-ready .home__pic {
+  opacity: 1;
 }
 
 .home__pic img {
@@ -91,29 +98,6 @@ body {
   height: 100%;
   object-fit: cover;
   -webkit-user-drag: none;
-}
-
-@keyframes home-pop {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.92);
-  }
-  12% {
-    opacity: 1;
-    transform: translate(calc(0.12 * var(--dx)), calc(0.12 * var(--dy))) scale(1);
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy)) scale(1);
-  }
-}
-
-/* "Reduce motion": the pictures are there from the start, still */
-.home__pic.is-still {
-  animation: none;
 }
 
 /* The name and the sentence let the clicks go through to the pictures */
@@ -130,7 +114,7 @@ body {
 
 .home__title {
   position: relative;
-  z-index: 100; /* over the pictures: see .home__pop */
+  z-index: 100; /* over the pictures: see .home__canvas */
   margin: 0;
   /* Fluid size: 16vw on a big screen; below 1024px it grows slowly to 24vw at 390px, with no jump
      (a straight line between the two: 50.4px + 11.07vw), so the name fills the phone */
