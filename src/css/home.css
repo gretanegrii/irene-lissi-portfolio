@@ -1,5 +1,5 @@
 /* Home page: like madeinhaus.com, a huge name in the middle, in capitals, on two lines.
-   Around it, a sphere of pictures of the works that turns slowly (home-sphere.js).
+   Around it, pictures of the works appear and fade away by themselves (home-pop.js).
    The color of the page changes every few seconds (home.js). */
 
 *,
@@ -28,37 +28,25 @@ body {
   min-height: 100vh;
 }
 
-/* The sphere of the works (js/home-sphere.js): it fills the screen, under the navbar.
-   The pictures are placed by the script (position, size and depth).
-   The name is INSIDE the sphere, like in a bubble: the pictures at the back pass behind it, the ones in front over it.
-   For that the sphere has no z-index of its own (and is absolute, not fixed): so its pictures (z-index 0-200,
-   from the back to the front) and the name (z-index 100, the middle) are stacked together */
-.home__sphere {
+/* The pictures of the works (js/home-pop.js): they appear by themselves in random places, stay a few seconds,
+   drift slowly and fade away (like affinity.studio). The box fills the screen, under the navbar.
+   It has no z-index of its own (and is absolute, not fixed): so the pictures (z-index 50) stay
+   under the name (100) and the sentence (300) */
+.home__pop {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  cursor: grab;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.home__sphere.is-dragging {
-  cursor: grabbing;
-}
-
-/* Over a picture: it is a link to the work */
-.home__sphere.is-over-tile {
-  cursor: pointer;
-}
-
 /* The name of the work under the mouse: a black pill (like the pills of the navbar when the mouse is over them,
-   but smaller) just below and to the right of the cursor. home-sphere.js moves it with the cursor. */
+   but smaller) just below and to the right of the cursor. home-pop.js moves it with the cursor. */
 .home__label {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 400; /* over the pictures (0-200), the name (100) and the sentence (300) */
+  z-index: 400; /* over the pictures (50), the name (100) and the sentence (300) */
   margin: 18px 0 0 18px; /* away from the tip of the cursor */
   padding: calc(0.6 * var(--n-pad-t)) calc(0.6 * var(--n-pad-x)) calc(0.6 * var(--n-pad-b));
   border-radius: var(--n-radius);
@@ -80,22 +68,55 @@ body {
   opacity: 1;
 }
 
-.home__tile {
+/* One picture: its place and size are set by home-pop.js (left, top, width).
+   It appears (fades in, grows a little), slides by --dx --dy, and fades away; then the script removes it */
+.home__pic {
   position: absolute;
-  top: 0;
-  left: 0;
+  z-index: 50;
   display: block;
-  height: auto; /* square: the width is set by home-sphere.js, the height follows it */
   aspect-ratio: 1;
-  max-width: none;
-  object-fit: cover;
-  transform-origin: center;
+  animation: home-pop var(--life, 5000ms) linear forwards;
   will-change: transform, opacity;
-  pointer-events: none;
   -webkit-user-drag: none;
 }
 
-/* The name and the sentence let the drag and the clicks go through to the sphere */
+/* With the mouse over it, the picture waits: it can be clicked */
+.home__pic:hover {
+  animation-play-state: paused;
+}
+
+.home__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+@keyframes home-pop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(calc(0.12 * var(--dx)), calc(0.12 * var(--dy))) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+}
+
+/* "Reduce motion": the pictures are there from the start, still */
+.home__pic.is-still {
+  animation: none;
+}
+
+/* The name and the sentence let the clicks go through to the pictures */
 .home__title,
 .home__tagline {
   pointer-events: none;
@@ -109,7 +130,7 @@ body {
 
 .home__title {
   position: relative;
-  z-index: 100; /* in the middle of the sphere: see .home__sphere */
+  z-index: 100; /* over the pictures: see .home__pop */
   margin: 0;
   /* Fluid size: 16vw on a big screen; below 1024px it grows slowly to 24vw at 390px, with no jump
      (a straight line between the two: 50.4px + 11.07vw), so the name fills the phone */
@@ -145,7 +166,7 @@ body {
 
 /* The sentence of the first version, small, at the bottom */
 .home__tagline {
-  z-index: 300; /* always over the pictures of the sphere */
+  z-index: 300; /* always over the pictures */
   position: fixed;
   bottom: calc(var(--footer-h) + calc(1.4 * var(--u))); /* above the footer, whatever its height is */
   left: 0;
