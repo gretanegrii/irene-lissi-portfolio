@@ -26,9 +26,9 @@
     ["13-life-leaf.jpg", "Life/Leaf", "life-leaf"],
   ];
 
-  const MOUSE_SPEED = 1.2; // px the canvas moves for each px of the mouse (the other way)
-  const EASE = 0.12; // how quickly the canvas reaches where it has to be (0-1: smaller = softer)
-  const AUTO_SPEED = 0.35; // px per frame the canvas slides by itself when there is no mouse (phone)
+  const MOUSE_SPEED = 0.45; // px the canvas moves for each px of the mouse (the other way); Irene: slower, it made her dizzy
+  const EASE = 0.045; // how quickly the canvas reaches where it has to be (0-1: smaller = softer): a long glide, like Figma's smart animate
+  const AUTO_SPEED = 0.18; // px per frame the canvas slides by itself when there is no mouse (phone)
   const CANVAS_SIZE = 1.7; // the canvas (before it repeats) is this many screens wide and tall
   const TRIES = 300; // places tried for each picture, to spread them without overlaps
 
